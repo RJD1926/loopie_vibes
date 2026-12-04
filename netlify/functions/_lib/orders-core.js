@@ -2,7 +2,18 @@ const fs = require('fs');
 const path = require('path');
 const ExcelJS = require('exceljs');
 
-const SURAT_COURIER_CHARGE = 50;
+const ZONE_BASE_RATES = {
+  surat: { label: 'Surat City', base: 50 },
+  gujarat: { label: 'Outside Surat (Gujarat)', base: 80 },
+  india: { label: 'Rest of India', base: 100 },
+};
+
+function calculateCourier(totalQty, zone) {
+  if (totalQty <= 0) return 0;
+  const rate = (ZONE_BASE_RATES[zone] || ZONE_BASE_RATES.surat).base;
+  const extraTier = totalQty >= 6 ? 40 : totalQty >= 3 ? 20 : 0;
+  return rate + extraTier;
+}
 
 const CATALOG = {
   1: { name: 'Sunflower Keychain', price: 129 },
@@ -115,8 +126,10 @@ function validateAndBuildOrder(payload, existingOrders) {
     });
   }
 
+  const totalQty = normalizedItems.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = normalizedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const shipping = subtotal > 0 ? SURAT_COURIER_CHARGE : 0;
+  const deliveryZone = ZONE_BASE_RATES[payload.deliveryZone] ? payload.deliveryZone : 'surat';
+  const shipping = calculateCourier(totalQty, deliveryZone);
   const total = subtotal + shipping;
 
   const nextNum = 1001 + existingOrders.length;
@@ -134,6 +147,7 @@ function validateAndBuildOrder(payload, existingOrders) {
         city,
         pincode,
       },
+      deliveryZone: ZONE_BASE_RATES[deliveryZone].label,
       items: normalizedItems,
       customNote: customNote || '-',
       subtotal,

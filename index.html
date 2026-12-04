@@ -738,8 +738,16 @@
           </button>
         </div>
 
-        <div class="bg-cream-200/70 px-5 py-2.5 text-xs text-brandBrown">
-          <div id="cart-shipping-text"></div>
+        <div class="bg-cream-200/70 px-5 py-2.5 text-xs text-brandBrown space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="cart-delivery-zone" class="font-semibold text-[11px] uppercase tracking-wider text-brandBrown-muted shrink-0">Delivery Area:</label>
+            <select id="cart-delivery-zone" class="px-2.5 py-1 rounded-lg bg-white border border-cream-300 text-xs font-semibold text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty">
+              <option value="surat">Surat City (₹50 base)</option>
+              <option value="gujarat">Outside Surat / Gujarat (₹80 base)</option>
+              <option value="india">Rest of India (₹100 base)</option>
+            </select>
+          </div>
+          <div id="cart-shipping-text" class="text-[11px] leading-snug"></div>
         </div>
 
         <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
@@ -751,7 +759,7 @@
               <span id="cart-subtotal" class="font-semibold">₹0</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-brandBrown-muted">Courier Charges (Surat City)</span>
+              <span id="cart-shipping-label" class="text-brandBrown-muted">Courier (Surat City)</span>
               <span id="cart-shipping-cost" class="font-semibold">₹50</span>
             </div>
             <div class="flex justify-between text-base font-bold font-serif pt-2 border-t border-cream-200">
@@ -761,7 +769,7 @@
           </div>
 
           <p class="text-[10px] text-brandBrown-muted bg-cream-100 rounded-xl px-3 py-1.5 border border-cream-200">
-            Note: ₹50 courier charge applies within Surat City. Outside Surat City courier charges may vary by location.
+            Courier rates update by location &amp; items: Surat ₹50, Gujarat ₹80, Rest of India ₹100 (1–2 items base, 3–5 items +₹20, 6+ items +₹40).
           </p>
 
           <button
@@ -854,8 +862,17 @@
           </div>
           <div id="booking-summary-items" class="space-y-1 text-xs text-brandBrown-light max-h-28 overflow-y-auto"></div>
           <p class="text-[10px] text-brandBrown-muted pt-1.5 border-t border-cream-100">
-            * ₹50 courier charge included is for Surat City. Outside Surat City courier charges may vary depending on delivery location.
+            * Courier charges are calculated automatically based on your delivery location and total items.
           </p>
+        </div>
+
+        <div>
+          <label for="booking-zone" class="block text-xs font-semibold text-brandBrown mb-1">Delivery Location (Courier Zone) *</label>
+          <select id="booking-zone" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty">
+            <option value="surat">Surat City (₹50 base)</option>
+            <option value="gujarat">Outside Surat / Gujarat (₹80 base)</option>
+            <option value="india">Rest of India (₹100 base)</option>
+          </select>
         </div>
 
         <div>

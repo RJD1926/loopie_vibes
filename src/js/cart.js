@@ -1,6 +1,43 @@
 (function (L) {
-  const SURAT_COURIER_CHARGE = 50;
+  const ZONE_BASE_RATES = {
+    surat: { label: 'Surat City', base: 50 },
+    gujarat: { label: 'Outside Surat (Gujarat)', base: 80 },
+    india: { label: 'Rest of India', base: 100 },
+  };
   const STORAGE_KEY = 'loopie_vibes_cart';
+  const ZONE_STORAGE_KEY = 'loopie_vibes_zone';
+
+  let deliveryZone = (function () {
+    try {
+      const z = localStorage.getItem(ZONE_STORAGE_KEY);
+      if (z && ZONE_BASE_RATES[z]) return z;
+    } catch {}
+    return 'surat';
+  })();
+
+  L.getDeliveryZone = function () {
+    return deliveryZone;
+  };
+
+  L.getDeliveryZoneLabel = function (zone) {
+    return (ZONE_BASE_RATES[zone || deliveryZone] || ZONE_BASE_RATES.surat).label;
+  };
+
+  L.setDeliveryZone = function (zone) {
+    if (!ZONE_BASE_RATES[zone]) return;
+    deliveryZone = zone;
+    try {
+      localStorage.setItem(ZONE_STORAGE_KEY, zone);
+    } catch {}
+    L.renderCart();
+  };
+
+  L.calculateCourier = function (totalQty, zone) {
+    if (totalQty <= 0) return 0;
+    const rate = (ZONE_BASE_RATES[zone || deliveryZone] || ZONE_BASE_RATES.surat).base;
+    const extraTier = totalQty >= 6 ? 40 : totalQty >= 3 ? 20 : 0;
+    return rate + extraTier;
+  };
 
   function loadInitialCart() {
     try {
@@ -58,9 +95,13 @@
   };
 
   L.getCartTotals = function () {
+    const totalQty = L.getCartCount();
     const subtotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
-    const shipping = subtotal > 0 ? SURAT_COURIER_CHARGE : 0;
+    const shipping = L.calculateCourier(totalQty, deliveryZone);
     return {
+      totalQty,
+      deliveryZone,
+      zoneLabel: L.getDeliveryZoneLabel(deliveryZone),
       subtotal,
       shipping,
       total: subtotal + shipping,
@@ -140,7 +181,7 @@
 
   L.renderCart = function () {
     const count = L.getCartCount();
-    const { subtotal, shipping, total } = L.getCartTotals();
+    const { subtotal, shipping, total, zoneLabel } = L.getCartTotals();
 
     const headerBadge = document.getElementById('cart-badge');
     if (headerBadge) {
@@ -152,9 +193,20 @@
     const drawerCount = document.getElementById('cart-drawer-count');
     if (drawerCount) drawerCount.textContent = String(count);
 
+    const zoneSelect = document.getElementById('cart-delivery-zone');
+    if (zoneSelect && zoneSelect.value !== deliveryZone) {
+      zoneSelect.value = deliveryZone;
+    }
+
     const shippingText = document.getElementById('cart-shipping-text');
     if (shippingText) {
-      shippingText.innerHTML = `<span>🚚 <strong>Surat City Courier: ₹${SURAT_COURIER_CHARGE}</strong> &bull; Outside Surat City courier charges may vary by location.</span>`;
+      const extraNote = count >= 3 ? ' (includes multi-item parcel pack)' : '';
+      shippingText.innerHTML = `<span>🚚 <strong>${zoneLabel}: ₹${shipping}</strong>${extraNote} &bull; 1–2 items base rate, 3–5 items +₹20, 6+ items +₹40</span>`;
+    }
+
+    const courierLabelEl = document.getElementById('cart-shipping-label');
+    if (courierLabelEl) {
+      courierLabelEl.textContent = `Courier (${zoneLabel})`;
     }
 
     const listEl = document.getElementById('cart-items-list');

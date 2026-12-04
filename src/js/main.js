@@ -560,6 +560,15 @@
     document.getElementById('btn-open-search')?.addEventListener('click', L.openSearchModal);
     document.getElementById('btn-open-wishlist')?.addEventListener('click', () => setCategory('all', true));
 
+    document.getElementById('cart-delivery-zone')?.addEventListener('change', (e) => {
+      L.setDeliveryZone(e.target.value);
+    });
+
+    document.getElementById('booking-zone')?.addEventListener('change', (e) => {
+      L.setDeliveryZone(e.target.value);
+      updateBookingSummary();
+    });
+
     document.getElementById('cart-backdrop')?.addEventListener('click', L.closeCartDrawer);
     document.getElementById('btn-checkout')?.addEventListener('click', () => {
       L.closeCartDrawer();
@@ -590,19 +599,14 @@
     });
   }
 
-  function openBookingModal() {
+  function updateBookingSummary() {
     const items = L.getCartItems();
-    if (!items.length) return;
-
-    const modal = document.getElementById('booking-modal');
-    const form = document.getElementById('booking-form');
-    const success = document.getElementById('booking-success');
     const summaryEl = document.getElementById('booking-summary-items');
     const totalEl = document.getElementById('booking-total-display');
-    const errorEl = document.getElementById('booking-error');
-    if (!modal || !form || !success) return;
-
+    const zoneEl = document.getElementById('booking-zone');
     const totals = L.getCartTotals();
+
+    if (zoneEl) zoneEl.value = totals.deliveryZone;
     if (summaryEl) {
       summaryEl.innerHTML =
         items
@@ -615,9 +619,26 @@
               }</span></div>`
           )
           .join('') +
-        `<div class="flex justify-between gap-2 pt-1 border-t border-cream-200 text-brandBrown-muted"><span>Courier Charges (Surat City)</span><span class="font-semibold shrink-0">₹${totals.shipping}</span></div>`;
+        `<div class="flex justify-between gap-2 pt-1 border-t border-cream-200 text-brandBrown-muted"><span>Courier (${L.escapeHtml(
+          totals.zoneLabel
+        )}, ${totals.totalQty} item${totals.totalQty > 1 ? 's' : ''})</span><span class="font-semibold shrink-0">₹${
+          totals.shipping
+        }</span></div>`;
     }
     if (totalEl) totalEl.textContent = `₹${totals.total}`;
+  }
+
+  function openBookingModal() {
+    const items = L.getCartItems();
+    if (!items.length) return;
+
+    const modal = document.getElementById('booking-modal');
+    const form = document.getElementById('booking-form');
+    const success = document.getElementById('booking-success');
+    const errorEl = document.getElementById('booking-error');
+    if (!modal || !form || !success) return;
+
+    updateBookingSummary();
     if (errorEl) errorEl.classList.add('hidden');
 
     form.classList.remove('hidden');
@@ -692,6 +713,7 @@
             address,
             city,
             pincode,
+            deliveryZone: L.getDeliveryZone(),
             customNote,
             items: items.map((i) => ({ id: i.id, quantity: i.quantity })),
           }),
