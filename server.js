@@ -1,0 +1,103 @@
+require('dotenv').config();
+const path = require('path');
+const express = require('express');
+const cors = require('cors');
+const {
+  readOrders,
+  writeOrders,
+  validateAndBuildOrder,
+  buildWorkbookBuffer,
+  ensureLocalExcelFiles,
+  filterOrdersForRole,
+  verifyPasscode,
+  readReviews,
+  writeReviews,
+  validateAndBuildReview,
+} = require('./netlify/functions/_lib/orders-core');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(cors());
+app.use(express.json());
+app.use(express.static(path.join(__dirname)));
+
+app.post('/api/create-order', async (req, res) => {
+  try {
+    const existingOrders = await readOrders();
+    const { error, order } = validateAndBuildOrder(req.body, existingOrders);
+    if (error) {
+      return res.status(400).json({ error });
+    }
+    const updated = [order, ...existingOrders];
+    await writeOrders(updated);
+    res.status(201).json({
+      success: true,
+      orderId: order.orderId,
+      subtotal: order.subtotal,
+      shipping: order.shipping,
+      total: order.total,
+    });
+  } catch (err) {
+    console.error('Create order error:', err);
+    res.status(500).json({ error: 'Unable to save order right now.' });
+  }
+});
+
+app.get('/api/list-orders', async (req, res) => {
+  const role = req.query.role === 'maker' ? 'maker' : req.query.role === 'delivery' ? 'delivery' : null;
+  const passcode = req.query.passcode || req.headers['x-portal-passcode'];
+  if (!role) return res.status(400).json({ error: 'Invalid role.' });
+  if (!verifyPasscode(role, passcode)) return res.status(401).json({ error: 'Incorrect passcode.' });
+
+  const orders = await readOrders();
+  res.json({ role, orders: filterOrdersForRole(orders, role) });
+});
+
+app.get('/api/download-excel', async (req, res) => {
+  const role = req.query.role === 'maker' ? 'maker' : req.query.role === 'delivery' ? 'delivery' : null;
+  const passcode = req.query.passcode || req.headers['x-portal-passcode'];
+  if (!role) return res.status(400).send('Invalid role.');
+  if (!verifyPasscode(role, passcode)) return res.status(401).send('Incorrect passcode.');
+
+  const orders = await readOrders();
+  const buffer = await buildWorkbookBuffer(orders, role);
+  const filename = role === 'maker' ? 'maker_orders.xlsx' : 'delivery_admin_orders.xlsx';
+  res.setHeader(
+    'Content-Type',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  );
+  res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+  res.send(Buffer.from(buffer));
+});
+
+app.get('/api/reviews', async (req, res) => {
+  const reviews = await readReviews();
+  res.json({ reviews });
+});
+
+app.post('/api/reviews', async (req, res) => {
+  try {
+    const { error, review } = validateAndBuildReview(req.body);
+    if (error) return res.status(400).json({ error });
+    const existing = await readReviews();
+    const updated = [review, ...existing].slice(0, 50);
+    await writeReviews(updated);
+    res.status(201).json({ success: true, review, reviews: updated });
+  } catch (err) {
+    console.error('Review save error:', err);
+    res.status(500).json({ error: 'Unable to save review right now.' });
+  }
+});
+
+ensureLocalExcelFiles()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Loopie Vibes running at http://localhost:${PORT}`);
+      console.log('Auto Excel files ready in ./orders_data/');
+    });
+  })
+  .catch((err) => {
+    console.error('Startup error:', err);
+    process.exit(1);
+  });

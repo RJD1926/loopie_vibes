@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maker Portal | Loopie Vibes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { 50: '#FDFBF9', 100: '#F8F1EB', 200: '#F3E7DD', 300: '#EBDCCE' },
+            rose: { dusty: '#B96C78', dark: '#9A4F5B', muted: '#D99AA1', light: '#F8E8EB' },
+            brandBrown: { DEFAULT: '#321B16', light: '#5E3E36', muted: '#8A6860' }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body data-role="maker" class="min-h-screen bg-cream-100 text-brandBrown font-sans">
+  <header class="bg-white/90 border-b border-cream-200 py-4 px-4 sm:px-8">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-rose-dusty">Maker Production Portal</span>
+        <h1 class="font-serif text-2xl font-bold text-brandBrown">loopie.vibes &bull; Making Queue</h1>
+      </div>
+      <a href="./index.html" class="text-xs font-semibold text-rose-dusty hover:text-rose-dark underline underline-offset-4">
+        &larr; Back to Store
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
+    <!-- Login Card -->
+    <div id="portal-login" class="max-w-md mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-lg space-y-4">
+      <h2 class="font-serif text-xl font-bold text-brandBrown">Maker Access</h2>
+      <p class="text-xs text-brandBrown-muted">Enter your Maker passcode to view items to crochet and download the Maker Excel sheet.</p>
+      <form id="portal-login-form" class="space-y-3">
+        <input id="portal-passcode" type="password" required placeholder="Enter maker passcode" class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-dusty" />
+        <p id="portal-error" class="hidden text-xs text-red-600 font-medium"></p>
+        <button type="submit" class="w-full py-3 bg-rose-dusty hover:bg-rose-dark text-white rounded-full text-sm font-semibold transition-colors">
+          Open Maker Queue
+        </button>
+      </form>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="portal-dashboard" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-2xl p-5 border border-cream-200 shadow-sm">
+        <div>
+          <p class="text-xs uppercase tracking-wider text-brandBrown-muted font-bold">Total Booked Orders</p>
+          <p id="portal-order-count" class="font-serif text-3xl font-bold text-brandBrown">0</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button id="btn-refresh-orders" type="button" class="px-4 py-2.5 bg-cream-200 hover:bg-cream-300 text-brandBrown rounded-full text-xs font-semibold transition-colors">
+            Refresh
+          </button>
+          <button id="btn-download-excel" type="button" class="px-5 py-2.5 bg-rose-dusty hover:bg-rose-dark text-white rounded-full text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+            Download Maker Excel (.xlsx)
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-cream-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[600px]">
+          <thead>
+            <tr class="bg-rose-dusty text-white text-xs uppercase tracking-wider">
+              <th class="py-3 px-4">Order ID</th>
+              <th class="py-3 px-4">Date</th>
+              <th class="py-3 px-4">Items to Make</th>
+              <th class="py-3 px-4">Custom Note</th>
+              <th class="py-3 px-4">Status</th>
+            </tr>
+          </thead>
+          <tbody id="portal-table-body" class="text-sm"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="./src/js/portal.js"></script>
+</body>
+</html>

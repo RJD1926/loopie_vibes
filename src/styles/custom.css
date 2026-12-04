@@ -1,0 +1,101 @@
+/* Loopie Vibes Custom Styles & Animations */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F8F1EB;
+  color: #321B16;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3E7DD;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D99AA1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B96C78;
+}
+
+/* Diagonal Dusty Rose Hero Backdrop matching mockup */
+.hero-rose-diagonal {
+  background: linear-gradient(135deg, #C27B85 0%, #B96C78 100%);
+  clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+@media (max-width: 1023px) {
+  .hero-rose-diagonal {
+    clip-path: polygon(0% 10%, 100% 0%, 100% 100%, 0% 100%);
+  }
+}
+
+/* Header scrolled state */
+.site-header.is-scrolled {
+  background-color: rgba(248, 241, 235, 0.96);
+  box-shadow: 0 2px 10px rgba(50, 27, 22, 0.06);
+  border-bottom: 1px solid #EBDCCE;
+}
+
+/* Cart Drawer slide-in transition */
+.cart-drawer-panel {
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cart-drawer-open .cart-drawer-panel {
+  transform: translateX(0);
+}
+
+@keyframes float-subtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-float {
+  animation: float-subtle 4s ease-in-out infinite;
+}
+
+.animate-modal-pop {
+  animation: modal-pop 0.18s ease-out forwards;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #booking-receipt,
+  #booking-receipt * {
+    visibility: visible;
+  }
+  #booking-receipt {
+    position: fixed;
+    inset: 20px;
+    border: 1px solid #ccc;
+    box-shadow: none;
+  }
+}

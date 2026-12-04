@@ -1,0 +1,62 @@
+@use 'variables' as v;
+@use 'animations';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: v.$bg-cream;
+    color: v.$brand-brown;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: v.$bg-beige;
+}
+
+::-webkit-scrollbar-thumb {
+  background: v.$rose-muted;
+  border-radius: 4px;
+
+  &:hover {
+    background: v.$rose-dusty;
+  }
+}
+
+/* Organic curve hero shape */
+.hero-curve-bg {
+  border-radius: 50px 180px 60px 140px;
+}
+
+/* Header scrolled state */
+.site-header {
+  &.is-scrolled {
+    background-color: rgba(253, 251, 249, 0.95);
+    box-shadow: 0 1px 3px rgba(50, 27, 22, 0.06);
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid v.$bg-beige;
+  }
+}
+
+/* Cart Drawer transition */
+.cart-drawer-panel {
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cart-drawer-open .cart-drawer-panel {
+  transform: translateX(0);
+}

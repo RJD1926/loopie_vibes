@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loopie Vibes | Handmade Crochet Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFBF9',
+              100: '#F8F1EB',
+              200: '#F3E7DD',
+              300: '#EBDCCE',
+            },
+            rose: {
+              muted: '#D99AA1',
+              dusty: '#B96C78',
+              dark: '#9A4F5B',
+              light: '#F8E8EB',
+            },
+            brandBrown: {
+              DEFAULT: '#321B16',
+              light: '#5E3E36',
+              muted: '#8A6860',
+            },
+            cardBg: '#FFF9F4',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            cursive: ['"Caveat"', 'cursive'],
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(185, 108, 120, 0.08)',
+            card: '0 10px 25px -5px rgba(50, 27, 22, 0.06), 0 8px 10px -6px rgba(50, 27, 22, 0.04)',
+            elevated: '0 20px 35px -10px rgba(185, 108, 120, 0.16)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="./src/styles/custom.css" />
+</head>
+<body class="min-h-screen bg-cream-100 flex flex-col font-sans text-brandBrown selection:bg-rose-dusty selection:text-white">
+
+  <!-- Sticky Navigation Header -->
+  <header id="site-header" class="site-header sticky top-0 z-40 w-full transition-all duration-300 bg-cream-100/95 backdrop-blur-sm py-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+
+        <!-- Left: Circular Loopie Vibes Emblem -->
+        <a href="#" class="flex items-center group" aria-label="Loopie Vibes Home">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border border-brandBrown/25 shadow-sm flex items-center justify-center transition-transform duration-300 group-hover:scale-105 overflow-hidden p-1">
+            <svg viewBox="0 0 120 120" class="w-full h-full">
+              <circle cx="60" cy="60" r="56" fill="#FFFFFF" stroke="#5E3E36" stroke-width="1.2" />
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#D99AA1" stroke-width="0.8" stroke-dasharray="2 2" />
+              <!-- Infinity Loop -->
+              <path d="M24 44 C24 30, 44 30, 60 44 C76 58, 96 58, 96 44 C96 30, 76 30, 60 44 C44 58, 24 58, 24 44 Z" fill="none" stroke="#4D7C6F" stroke-width="3.2" stroke-linecap="round" />
+              <!-- Peacock Feather Accent -->
+              <ellipse cx="58" cy="38" rx="9" ry="13" fill="#2D8A8A" opacity="0.9" />
+              <ellipse cx="58" cy="37" rx="5.5" ry="8" fill="#D4A359" />
+              <circle cx="58" cy="36" r="3" fill="#321B16" />
+              <!-- Brand Name -->
+              <text x="60" y="75" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="14" font-weight="700" fill="#321B16" letter-spacing="1.2">LOOPIE</text>
+              <text x="60" y="88" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="600" fill="#B96C78" letter-spacing="2.8">VIBES</text>
+              <text x="60" y="101" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="4.8" fill="#8A6860" letter-spacing="0.8">CROCHET • CRAFT • LOVE</text>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-brandBrown">
+          <a
+            href="#products"
+            data-nav-category="all"
+            class="hover:text-rose-dusty transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-rose-dusty after:scale-x-0 hover:after:scale-x-100 after:transition-transform"
+          >
+            Shop All
+          </a>
+
+          <!-- Crochet Dropdown -->
+          <div class="relative" data-dropdown>
+            <button
+              type="button"
+              data-dropdown-trigger
+              class="flex items-center gap-1 hover:text-rose-dusty transition-colors py-1"
+            >
+              <span>Crochet</span>
+              <svg data-dropdown-chevron class="w-3.5 h-3.5 transition-transform duration-200 text-brandBrown-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div data-dropdown-menu class="hidden absolute top-full left-0 mt-1 w-52 bg-white rounded-2xl shadow-elevated border border-cream-200 py-2.5 z-50 animate-modal-pop">
+              <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-rose-dusty border-b border-cream-200">
+                Handmade Collections
+              </div>
+              <a href="#products" data-nav-category="Plushies" class="block px-4 py-2 text-sm text-brandBrown hover:bg-cream-100 hover:text-rose-dusty transition-colors">
+                🧸 Amigurumi Plushies
+              </a>
+              <a href="#products" data-nav-category="Bags" class="block px-4 py-2 text-sm text-brandBrown hover:bg-cream-100 hover:text-rose-dusty transition-colors">
+                👜 Woven Crochet Bags
+              </a>
+              <a href="#products" data-nav-category="Accessories" class="block px-4 py-2 text-sm text-brandBrown hover:bg-cream-100 hover:text-rose-dusty transition-colors">
+                👒 Granny Bucket Hats
+              </a>
+              <a href="#products" data-nav-category="Home Decor" class="block px-4 py-2 text-sm text-brandBrown hover:bg-cream-100 hover:text-rose-dusty transition-colors">
+                🌸 Floral Coasters &amp; Decor
+              </a>
+            </div>
+          </div>
+
+          <!-- Art & Crafts Dropdown -->
+          <div class="relative" data-dropdown>
+            <button
+              type="button"
+              data-dropdown-trigger
+              class="flex items-center gap-1 hover:text-rose-dusty transition-colors py-1"
+            >
+              <span>Art &amp; Crafts</span>
+              <svg data-dropdown-chevron class="w-3.5 h-3.5 transition-transform duration-200 text-brandBrown-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div data-dropdown-menu class="hidden absolute top-full left-0 mt-1 w-52 bg-white rounded-2xl shadow-elevated border border-cream-200 py-2.5 z-50 animate-modal-pop">
+              <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-rose-dusty border-b border-cream-200">
+                DIY &amp; Studio
+              </div>
+              <a href="#about" class="block px-4 py-2 text-sm text-brandBrown hover:bg-cream-100 hover:text-rose-dusty transition-colors">
+                🧶 DIY Crochet Kits
+              </a>
+              <a href="#about" class="block px-4 py-2 text-sm text-brandBrown hover:bg-cream-100 hover:text-rose-dusty transition-colors">
+                🧵 Premium Cotton Yarns
+              </a>
+              <a href="#about" class="block px-4 py-2 text-sm text-brandBrown hover:bg-cream-100 hover:text-rose-dusty transition-colors">
+                📖 Step-by-Step Patterns
+              </a>
+            </div>
+          </div>
+
+          <a href="#about" class="hover:text-rose-dusty transition-colors py-1">About Us</a>
+          <a href="#contact" class="hover:text-rose-dusty transition-colors py-1">Contact</a>
+        </nav>
+
+        <!-- Right Header Actions -->
+        <div class="flex items-center space-x-2 sm:space-x-4">
+          <button
+            id="btn-open-search"
+            type="button"
+            aria-label="Search"
+            class="flex flex-col items-center px-2 py-1 text-brandBrown hover:text-rose-dusty hover:bg-cream-200/60 rounded-xl transition-all"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <span class="text-[10px] font-medium leading-tight mt-0.5">Search</span>
+          </button>
+
+          <button
+            id="btn-open-wishlist"
+            type="button"
+            aria-label="Wishlist"
+            class="flex flex-col items-center px-2 py-1 text-brandBrown hover:text-rose-dusty hover:bg-cream-200/60 rounded-xl transition-all relative"
+          >
+            <svg id="header-wishlist-icon" class="w-5 h-5 text-rose-dusty fill-rose-dusty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            </svg>
+            <span class="text-[10px] font-medium leading-tight mt-0.5">Wishlist</span>
+            <span id="wishlist-badge" class="hidden absolute top-0 right-1 w-4 h-4 text-[10px] font-bold text-white bg-rose-dusty rounded-full items-center justify-center">1</span>
+          </button>
+
+          <button
+            id="btn-open-cart"
+            type="button"
+            aria-label="Shopping Bag"
+            class="flex flex-col items-center px-2 py-1 text-brandBrown hover:text-rose-dusty hover:bg-cream-200/60 rounded-xl transition-all relative"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="text-[10px] font-medium leading-tight mt-0.5">Bag</span>
+            <span id="cart-badge" class="hidden absolute top-0 right-1 min-w-[18px] h-[18px] px-1 text-[11px] font-bold text-white bg-rose-dusty rounded-full items-center justify-center ring-2 ring-cream-100">1</span>
+          </button>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="Toggle menu"
+            class="md:hidden p-2 text-brandBrown hover:text-rose-dusty hover:bg-cream-200/60 rounded-full transition-all"
+          >
+            <svg id="mobile-icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+            <svg id="mobile-icon-close" class="hidden w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden mt-3 pt-3 pb-4 border-t border-cream-200 bg-white/95 rounded-2xl p-4 shadow-lg animate-modal-pop">
+        <div class="flex flex-col space-y-3 font-medium text-brandBrown">
+          <a href="#products" data-nav-category="all" class="px-3 py-2 rounded-xl hover:bg-cream-100 text-sm">
+            Shop All
+          </a>
+          <div class="px-3 py-1 text-xs font-bold uppercase tracking-wider text-rose-dusty">
+            Crochet Collections
+          </div>
+          <a href="#products" data-nav-category="Plushies" class="px-4 py-1.5 text-sm hover:text-rose-dusty">
+            🧸 Amigurumi Plushies
+          </a>
+          <a href="#products" data-nav-category="Bags" class="px-4 py-1.5 text-sm hover:text-rose-dusty">
+            👜 Woven Crochet Bags
+          </a>
+          <a href="#products" data-nav-category="Accessories" class="px-4 py-1.5 text-sm hover:text-rose-dusty">
+            👒 Granny Bucket Hats
+          </a>
+          <a href="#products" data-nav-category="Home Decor" class="px-4 py-1.5 text-sm hover:text-rose-dusty">
+            🌸 Floral Coasters
+          </a>
+          <hr class="border-cream-200 my-1" />
+          <a href="#about" class="px-3 py-2 rounded-xl hover:bg-cream-100 text-sm">About Us</a>
+          <a href="#contact" class="px-3 py-2 rounded-xl hover:bg-cream-100 text-sm">Contact</a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- Hero Section matching mockup -->
+    <section class="relative overflow-hidden bg-[#F1E6DC] border-y border-cream-300/60">
+      <div class="max-w-7xl mx-auto relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center min-h-[260px] lg:min-h-[300px]">
+
+          <!-- Left: Large Circular Emblem + Title + Subtitle + CTA -->
+          <div class="lg:col-span-6 px-4 sm:px-6 lg:px-8 py-8 lg:py-10 flex flex-col sm:flex-row items-center sm:items-center gap-5 sm:gap-6 text-center sm:text-left relative z-10">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-full bg-white border border-brandBrown/30 shadow-card flex items-center justify-center p-1.5 transition-transform duration-300 hover:scale-105">
+              <svg viewBox="0 0 120 120" class="w-full h-full">
+                <circle cx="60" cy="60" r="56" fill="#FFFFFF" stroke="#5E3E36" stroke-width="1.2" />
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#D99AA1" stroke-width="0.9" stroke-dasharray="2 2" />
+                <path d="M24 44 C24 30, 44 30, 60 44 C76 58, 96 58, 96 44 C96 30, 76 30, 60 44 C44 58, 24 58, 24 44 Z" fill="none" stroke="#4D7C6F" stroke-width="3.2" stroke-linecap="round" />
+                <ellipse cx="58" cy="38" rx="9" ry="13" fill="#2D8A8A" opacity="0.9" />
+                <ellipse cx="58" cy="37" rx="5.5" ry="8" fill="#D4A359" />
+                <circle cx="58" cy="36" r="3" fill="#321B16" />
+                <text x="60" y="75" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="14" font-weight="700" fill="#321B16" letter-spacing="1.2">LOOPIE</text>
+                <text x="60" y="88" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="600" fill="#B96C78" letter-spacing="2.8">VIBES</text>
+                <text x="60" y="101" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="4.8" fill="#8A6860" letter-spacing="0.8">CROCHET • CRAFT • LOVE</text>
+              </svg>
+            </div>
+
+            <div class="space-y-2.5">
+              <h1 class="font-serif text-4xl sm:text-5xl font-bold text-brandBrown tracking-tight leading-none">
+                loopie.vibes
+              </h1>
+              <p class="text-sm sm:text-base text-brandBrown-light font-normal max-w-xs mx-auto sm:mx-0 leading-snug">
+                Handcrafted Crochet Creations made with love
+              </p>
+              <div class="pt-1.5">
+                <a
+                  href="#products"
+                  class="inline-flex items-center justify-center px-7 py-2.5 bg-rose-dusty hover:bg-rose-dark text-white font-medium text-sm sm:text-base rounded-full shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5"
+                >
+                  Shop Crochet
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Diagonal Dusty Rose Backdrop + 3 Clean Rounded Product Photos -->
+          <div class="lg:col-span-6 relative py-6 lg:py-7 px-4 sm:px-6 lg:pr-8">
+            <div class="hero-rose-diagonal absolute inset-y-0 -right-12 left-0 lg:-left-10 pointer-events-none"></div>
+            <div id="hero-gallery-grid" class="relative z-10 grid grid-cols-3 gap-3 sm:gap-4"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section id="products" class="py-10 sm:py-14 bg-cream-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Double Heading Row matching mockup -->
+        <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-2 mb-7 sm:mb-9">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brandBrown tracking-tight">
+            Our Best Sellers
+          </h2>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brandBrown tracking-tight">
+            Featured Handmade Crochet
+          </h2>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6"></div>
+
+        <!-- Filter Pills -->
+        <div class="mt-10 text-center">
+          <p class="text-xs uppercase tracking-wider text-brandBrown-muted font-bold mb-3">
+            Filter by Style
+          </p>
+          <div id="category-filter-pills" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Shop by Category Section -->
+    <section class="py-12 bg-cream-200/50 border-y border-cream-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <span class="text-xs uppercase tracking-widest text-rose-dusty font-bold flex items-center justify-center gap-1.5 mb-1">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z" />
+            </svg>
+            Curated Collections
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brandBrown">
+            Shop by Category
+          </h2>
+        </div>
+        <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6"></div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-16 sm:py-20 bg-cream-100 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-cream-200/90 via-[#FDF5F0] to-rose-light/50 rounded-3xl p-6 sm:p-10 lg:p-14 border border-cream-300/80 shadow-soft space-y-10">
+
+          <!-- Top Intro & Visual -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white text-rose-dusty text-xs font-bold uppercase tracking-widest shadow-sm">
+                <svg class="w-3.5 h-3.5 fill-rose-dusty" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+                <span>LOOPIE VIBES</span>
+              </div>
+
+              <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-brandBrown leading-tight">
+                Little Loops, Endless Love.
+              </h2>
+
+              <p class="text-base sm:text-lg font-semibold text-rose-dark">
+                Welcome to a world of handmade happiness!
+              </p>
+
+              <p class="text-sm sm:text-base text-brandBrown-light leading-relaxed">
+                Discover adorable crochet creations, thoughtfully handmade with love, creativity and care.
+              </p>
+
+              <p class="text-sm sm:text-base text-brandBrown-light leading-relaxed">
+                From cute keychains to beautiful hair accessories and unique gifts, find something special for yourself or someone you love.
+              </p>
+
+              <p class="text-xs font-bold uppercase tracking-widest text-rose-dusty pt-1">
+                HANDMADE &bull; UNIQUE &bull; MADE WITH LOVE
+              </p>
+
+              <div class="pt-2">
+                <a
+                  href="#products"
+                  class="inline-flex items-center gap-2 px-7 py-3 bg-rose-dusty hover:bg-rose-dark text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-full shadow-sm hover:shadow-md transition-all duration-300"
+                >
+                  <span>Shop Now</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="relative">
+                <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-3xl overflow-hidden shadow-elevated border-4 border-white rotate-2 transform hover:rotate-0 transition-transform duration-500">
+                  <img
+                    src="./src/assets/images/client-pink-bow-clip.jpg"
+                    alt="Handmade crochet creations by Loopie Vibes"
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl p-3 shadow-lg border border-cream-200 flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-cream-100 border border-rose-muted flex items-center justify-center text-rose-dusty font-serif font-bold text-sm">
+                    LV
+                  </div>
+                  <div>
+                    <p class="font-serif text-xs font-bold text-brandBrown">Handmade Studio</p>
+                    <p class="text-[10px] text-rose-dusty font-semibold">Crafted with Love</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Readable Feature Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- A Little Something Special -->
+            <div class="bg-white/85 rounded-2xl p-6 border border-cream-200 shadow-sm space-y-3">
+              <h3 class="font-serif text-lg font-bold text-brandBrown uppercase tracking-wide">
+                A Little Something Special
+              </h3>
+              <p class="text-sm text-brandBrown-light leading-relaxed">
+                Every loop is made with patience, every detail is crafted with care, and every product carries a little piece of creativity.
+              </p>
+              <p class="text-sm font-medium text-rose-dark leading-relaxed">
+                Make your everyday moments more special with LOOPIE VIBES.
+              </p>
+            </div>
+
+            <!-- Explore Our Collection -->
+            <div class="bg-white/85 rounded-2xl p-6 border border-cream-200 shadow-sm space-y-3">
+              <h3 class="font-serif text-lg font-bold text-brandBrown uppercase tracking-wide">
+                Explore Our Collection
+              </h3>
+              <ul class="space-y-2 text-sm text-brandBrown-light">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-dusty shrink-0"></span>Crochet Keychains</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-dusty shrink-0"></span>Crochet Hair Accessories</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-dusty shrink-0"></span>Scrunchies &amp; Headbands</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-dusty shrink-0"></span>Crochet Flowers &amp; Gifts</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-dusty shrink-0"></span>Handmade Accessories</li>
+              </ul>
+            </div>
+
+            <!-- Why Loopie Vibes? -->
+            <div class="bg-white/85 rounded-2xl p-6 border border-cream-200 shadow-sm space-y-3">
+              <h3 class="font-serif text-lg font-bold text-brandBrown uppercase tracking-wide">
+                Why Loopie Vibes?
+              </h3>
+              <ul class="space-y-2 text-sm text-brandBrown-light">
+                <li class="flex items-center gap-2"><span class="text-rose-dusty font-bold">&#10003;</span>Handmade with love</li>
+                <li class="flex items-center gap-2"><span class="text-rose-dusty font-bold">&#10003;</span>Unique and creative designs</li>
+                <li class="flex items-center gap-2"><span class="text-rose-dusty font-bold">&#10003;</span>Thoughtfully crafted details</li>
+                <li class="flex items-center gap-2"><span class="text-rose-dusty font-bold">&#10003;</span>Beautiful gift options</li>
+                <li class="flex items-center gap-2"><span class="text-rose-dusty font-bold">&#10003;</span>Carefully packed orders</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Closing Thank You Banner -->
+          <div class="bg-white/90 rounded-2xl p-6 sm:p-8 border border-cream-200 text-center space-y-2">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-brandBrown uppercase tracking-wide">
+              Made With Love, Just For You
+            </h3>
+            <p class="text-sm sm:text-base text-brandBrown-light max-w-xl mx-auto">
+              Thank you for supporting handmade creativity and our small business.
+            </p>
+            <p class="text-sm font-serif font-bold text-rose-dusty pt-1">
+              LOOPIE VIBES &ndash; Little Loops, Endless Love.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials, Instagram & Newsletter -->
+    <section class="bg-cream-100 py-12 sm:py-16">
+      <!-- Testimonials & Customer Review Box -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <span class="text-xs uppercase tracking-widest text-rose-dusty font-bold">Kind Words</span>
+          <h2 class="font-serif text-3xl font-bold text-brandBrown mt-1">
+            Cherished by Crochet Lovers
+          </h2>
+        </div>
+
+        <!-- Customer Reviews Grid -->
+        <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10"></div>
+
+        <!-- Add Your Review Box -->
+        <div class="max-w-2xl mx-auto bg-cardBg rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-sm">
+          <div class="text-center mb-5">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-rose-dusty">Share Your Experience</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-brandBrown mt-0.5">Write a Review</h3>
+          </div>
+
+          <form id="review-form" novalidate class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="review-name" class="block text-xs font-semibold text-brandBrown mb-1">Your Name *</label>
+                <input id="review-name" type="text" required placeholder="Enter your name" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty" />
+              </div>
+              <div>
+                <label for="review-location" class="block text-xs font-semibold text-brandBrown mb-1">City (Optional)</label>
+                <input id="review-location" type="text" placeholder="e.g., Surat, GJ" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty" />
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-xs font-semibold text-brandBrown mb-1.5">Your Rating *</span>
+              <div id="review-stars" class="flex items-center gap-1.5" role="radiogroup" aria-label="Rating"></div>
+            </div>
+
+            <div>
+              <label for="review-comment" class="block text-xs font-semibold text-brandBrown mb-1">Your Review *</label>
+              <textarea id="review-comment" rows="3" required placeholder="Tell us what you loved about your handmade crochet item..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty"></textarea>
+            </div>
+
+            <p id="review-error" class="hidden text-xs font-medium text-red-600"></p>
+            <p id="review-success" class="hidden text-xs font-semibold text-emerald-700"></p>
+
+            <button
+              id="btn-submit-review"
+              type="submit"
+              class="w-full sm:w-auto px-7 py-2.5 bg-rose-dusty hover:bg-rose-dark text-white rounded-full text-xs sm:text-sm font-semibold shadow-sm transition-all"
+            >
+              Post Review
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Instagram Preview -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+        <div class="flex flex-col sm:flex-row justify-between items-center mb-6">
+          <div>
+            <span class="text-xs font-bold text-rose-dusty uppercase tracking-wider flex items-center gap-1.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+              @loopie.vibes
+            </span>
+            <h3 class="font-serif text-2xl font-bold text-brandBrown mt-0.5">
+              Follow Our Crochet Journey
+            </h3>
+          </div>
+          <a
+            href="https://www.instagram.com/loopie.vibes?hvrq=MTB2NTJ5aXFuMWlm"
+            target="_blank"
+            rel="noreferrer"
+            class="mt-3 sm:mt-0 text-xs font-semibold text-rose-dusty hover:text-rose-dark underline underline-offset-4"
+          >
+            Join 24k+ Followers &rarr;
+          </a>
+        </div>
+        <div id="instagram-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Newsletter Box -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-cream-200 via-rose-light/40 to-cream-200 rounded-3xl p-8 sm:p-10 border border-cream-300 text-center shadow-card relative overflow-hidden">
+          <div class="absolute top-4 left-6 text-rose-dusty/40">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z" />
+            </svg>
+          </div>
+
+          <span class="text-xs uppercase font-bold tracking-widest text-rose-dusty">Join The Loopie Club</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-brandBrown mt-1">
+            Get 15% Off Your First Handmade Order
+          </h3>
+          <p class="text-xs sm:text-sm text-brandBrown-light max-w-md mx-auto mt-2 mb-6">
+            Be the first to know about restocks of limited-edition plushies, new pattern drops, and artisan stories.
+          </p>
+
+          <form id="newsletter-form" novalidate class="max-w-md mx-auto flex flex-col sm:flex-row gap-2">
+            <input
+              id="newsletter-email"
+              type="email"
+              placeholder="Enter your email address..."
+              class="flex-1 px-5 py-3 rounded-full bg-white border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-dusty text-brandBrown placeholder:text-brandBrown-muted/70"
+            />
+            <button
+              type="submit"
+              class="px-6 py-3 bg-rose-dusty hover:bg-rose-dark text-white rounded-full text-xs font-bold uppercase tracking-wider shadow-sm transition-all whitespace-nowrap"
+            >
+              Subscribe
+            </button>
+          </form>
+
+          <div id="newsletter-success" class="hidden bg-white/90 p-4 rounded-full max-w-md mx-auto flex items-center justify-center gap-2 text-emerald-700 font-semibold text-sm shadow-sm animate-modal-pop">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>Thank you! Your 15% discount code is LOOPIELOVE15</span>
+          </div>
+
+          <p id="newsletter-error" class="hidden text-xs text-red-600 mt-2 font-medium"></p>
+
+          <p class="text-[10px] text-brandBrown-muted mt-3">
+            No spam, ever. Unsubscribe anytime with one tap.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Boutique Footer -->
+  <footer id="contact" class="bg-cream-200 border-t border-cream-300/80 pt-16 pb-12 text-brandBrown">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-cream-300">
+
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 shrink-0 rounded-full bg-white border border-brandBrown/25 shadow-sm flex items-center justify-center p-1 overflow-hidden">
+              <svg viewBox="0 0 120 120" class="w-full h-full">
+                <circle cx="60" cy="60" r="56" fill="#FFFFFF" stroke="#5E3E36" stroke-width="1.2" />
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#D99AA1" stroke-width="0.9" stroke-dasharray="2 2" />
+                <path d="M24 44 C24 30, 44 30, 60 44 C76 58, 96 58, 96 44 C96 30, 76 30, 60 44 C44 58, 24 58, 24 44 Z" fill="none" stroke="#4D7C6F" stroke-width="3.2" stroke-linecap="round" />
+                <ellipse cx="58" cy="38" rx="9" ry="13" fill="#2D8A8A" opacity="0.9" />
+                <ellipse cx="58" cy="37" rx="5.5" ry="8" fill="#D4A359" />
+                <circle cx="58" cy="36" r="3" fill="#321B16" />
+                <text x="60" y="74" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="14" font-weight="700" fill="#321B16" letter-spacing="1.2">LOOPIE</text>
+                <text x="60" y="87" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="600" fill="#B96C78" letter-spacing="2.8">VIBES</text>
+                <text x="60" y="98" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="4.2" fill="#8A6860" letter-spacing="0.6">CROCHET • CRAFT • LOVE</text>
+              </svg>
+            </div>
+            <div>
+              <span class="font-serif text-2xl font-bold text-brandBrown">loopie.vibes</span>
+              <p class="text-xs text-rose-dusty font-medium">Handcrafted with boundless love</p>
+            </div>
+          </div>
+          <p class="text-sm text-brandBrown-light max-w-sm leading-relaxed">
+            Whimsical, slow-made crochet goods crafted to bring comfort, warmth, and smiles to your home. Designed by independent artisans.
+          </p>
+          <div class="flex items-center space-x-3 pt-2">
+            <a href="https://www.instagram.com/loopie.vibes?hvrq=MTB2NTJ5aXFuMWlm" target="_blank" rel="noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white flex items-center justify-center text-brandBrown hover:text-rose-dusty hover:bg-cream-50 shadow-sm transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+            </a>
+            <a href="mailto:mansipatel3200@gmail.com" aria-label="Email" class="w-9 h-9 rounded-full bg-white flex items-center justify-center text-brandBrown hover:text-rose-dusty hover:bg-cream-50 shadow-sm transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-base font-bold text-brandBrown mb-3">Shop Collections</h4>
+          <ul class="space-y-2 text-xs font-medium text-brandBrown-light">
+            <li><a href="#products" data-nav-category="Plushies" class="hover:text-rose-dusty transition-colors">Amigurumi Plushies</a></li>
+            <li><a href="#products" data-nav-category="Bags" class="hover:text-rose-dusty transition-colors">Handmade Crochet Totes</a></li>
+            <li><a href="#products" data-nav-category="Accessories" class="hover:text-rose-dusty transition-colors">Granny Square Hats</a></li>
+            <li><a href="#products" data-nav-category="Home Decor" class="hover:text-rose-dusty transition-colors">Floral Drink Coasters</a></li>
+            <li><a href="#products" data-nav-category="all" class="hover:text-rose-dusty transition-colors">DIY Crochet Patterns</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-base font-bold text-brandBrown mb-3">Customer Care</h4>
+          <ul class="space-y-2 text-xs font-medium text-brandBrown-light">
+            <li><a href="#contact" class="hover:text-rose-dusty transition-colors">Custom Stitch Requests</a></li>
+            <li><a href="#about" class="hover:text-rose-dusty transition-colors">Yarn Care &amp; Washing Guide</a></li>
+            <li><a href="#contact" class="hover:text-rose-dusty transition-colors">Shipping &amp; Returns</a></li>
+            <li><a href="#contact" class="hover:text-rose-dusty transition-colors">Track Your Order</a></li>
+            <li><a href="#contact" class="hover:text-rose-dusty transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-base font-bold text-brandBrown mb-3">24/7 Online &amp; Delivery</h4>
+          <ul class="space-y-2 text-xs font-medium text-brandBrown-light">
+            <li>24/7 Online Booking</li>
+            <li>Doorstep Home Delivery</li>
+            <li><a href="https://www.instagram.com/loopie.vibes?hvrq=MTB2NTJ5aXFuMWlm" target="_blank" rel="noreferrer" class="hover:text-rose-dusty transition-colors">Instagram: @loopie.vibes</a></li>
+            <li><a href="mailto:mansipatel3200@gmail.com" class="hover:text-rose-dusty transition-colors">mansipatel3200@gmail.com</a></li>
+            <li class="pt-1.5 border-t border-cream-300/70">
+              <span class="block text-[11px] font-bold text-brandBrown">Courier &amp; Management</span>
+              <a href="tel:+918141953998" class="block hover:text-rose-dusty transition-colors">+91 8141953998</a>
+              <a href="mailto:novamanagement819@gmail.com" class="block hover:text-rose-dusty transition-colors">novamanagement819@gmail.com</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-brandBrown-muted gap-4">
+        <p>&copy; <span id="footer-year">2026</span> Loopie Vibes. All rights reserved. Handcrafted with cozy vibes.</p>
+        <div class="flex items-center gap-1 text-xs">
+          <span>Made with</span>
+          <svg class="w-3.5 h-3.5 text-rose-dusty fill-rose-dusty" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          </svg>
+          <span>for crochet lovers everywhere</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="cart-drawer-overlay" class="hidden fixed inset-0 z-50 overflow-hidden" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div id="cart-backdrop" class="absolute inset-0 bg-brandBrown/40 backdrop-blur-sm transition-opacity duration-300"></div>
+
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-4 sm:pl-10">
+      <div class="cart-drawer-panel w-screen max-w-md bg-cream-50 shadow-2xl flex flex-col">
+
+        <div class="p-5 border-b border-cream-200 flex items-center justify-between bg-white">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-rose-dusty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <h2 class="font-serif text-xl font-bold text-brandBrown">
+              Your Shopping Bag (<span id="cart-drawer-count">1</span>)
+            </h2>
+          </div>
+          <button
+            type="button"
+            data-cart-close
+            aria-label="Close shopping bag"
+            class="p-1.5 rounded-full text-brandBrown hover:text-rose-dusty hover:bg-cream-100 transition-colors"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="bg-cream-200/70 px-5 py-2.5 text-xs text-brandBrown">
+          <div id="cart-shipping-text"></div>
+        </div>
+
+        <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+        <div id="cart-footer" class="p-5 border-t border-cream-200 bg-white space-y-3">
+          <div class="space-y-1.5 text-xs text-brandBrown">
+            <div class="flex justify-between">
+              <span class="text-brandBrown-muted">Subtotal</span>
+              <span id="cart-subtotal" class="font-semibold">₹0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-brandBrown-muted">Courier Charges (Surat City)</span>
+              <span id="cart-shipping-cost" class="font-semibold">₹50</span>
+            </div>
+            <div class="flex justify-between text-base font-bold font-serif pt-2 border-t border-cream-200">
+              <span>Total</span>
+              <span id="cart-total" class="text-rose-dusty">₹0</span>
+            </div>
+          </div>
+
+          <p class="text-[10px] text-brandBrown-muted bg-cream-100 rounded-xl px-3 py-1.5 border border-cream-200">
+            Note: ₹50 courier charge applies within Surat City. Outside Surat City courier charges may vary by location.
+          </p>
+
+          <button
+            id="btn-checkout"
+            type="button"
+            class="w-full flex items-center justify-center gap-2 py-3.5 bg-rose-dusty hover:bg-rose-dark text-white rounded-full font-medium text-sm shadow-md hover:shadow-lg transition-all"
+          >
+            <span>Proceed to Checkout</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+
+          <p class="text-[10px] text-center text-brandBrown-muted">
+            🔒 Secure SSL Checkout &bull; Handcrafted with care
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="hidden fixed inset-0 z-50 overflow-y-auto p-4 sm:p-6 md:p-20 flex justify-center items-start" role="dialog" aria-modal="true" aria-label="Search Products">
+    <div id="search-backdrop" class="fixed inset-0 bg-brandBrown/40 backdrop-blur-sm transition-opacity"></div>
+
+    <div class="relative bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-cream-200 z-10 animate-modal-pop">
+      <div class="flex items-center justify-between pb-4 border-b border-cream-200">
+        <div class="flex items-center gap-2 flex-1">
+          <svg class="w-5 h-5 text-rose-dusty shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search sunflower keychain, hair clips, bow, plushie..."
+            class="w-full text-base font-medium text-brandBrown focus:outline-none placeholder:text-brandBrown-muted/60"
+          />
+        </div>
+        <button
+          id="btn-close-search"
+          type="button"
+          aria-label="Close search"
+          class="p-1.5 rounded-full text-brandBrown hover:text-rose-dusty hover:bg-cream-100 transition-colors"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="search-results" class="mt-4 max-h-80 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Order Booking / Checkout Modal -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 overflow-y-auto p-3 sm:p-6 flex justify-center items-center" role="dialog" aria-modal="true" aria-label="Book Your Order">
+    <div id="booking-backdrop" class="fixed inset-0 bg-brandBrown/50 backdrop-blur-sm transition-opacity"></div>
+
+    <div class="relative bg-cream-50 rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-cream-200 z-10 animate-modal-pop">
+      <!-- Modal Header -->
+      <div class="sticky top-0 bg-white/95 backdrop-blur-sm px-5 py-4 border-b border-cream-200 flex items-center justify-between rounded-t-3xl z-10">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-rose-dusty">24/7 Online Booking</span>
+          <h3 class="font-serif text-xl font-bold text-brandBrown">Complete Your Order</h3>
+        </div>
+        <button
+          id="btn-close-booking"
+          type="button"
+          aria-label="Close booking form"
+          class="p-2 rounded-full text-brandBrown hover:text-rose-dusty hover:bg-cream-100 transition-colors"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Booking Form -->
+      <form id="booking-form" novalidate class="p-5 sm:p-6 space-y-4">
+        <!-- Order Summary -->
+        <div class="bg-white rounded-2xl p-4 border border-cream-200 space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-brandBrown-muted">
+            <span>Order Summary</span>
+            <span id="booking-total-display" class="text-rose-dusty text-sm font-serif">₹0</span>
+          </div>
+          <div id="booking-summary-items" class="space-y-1 text-xs text-brandBrown-light max-h-28 overflow-y-auto"></div>
+          <p class="text-[10px] text-brandBrown-muted pt-1.5 border-t border-cream-100">
+            * ₹50 courier charge included is for Surat City. Outside Surat City courier charges may vary depending on delivery location.
+          </p>
+        </div>
+
+        <div>
+          <label for="booking-name" class="block text-xs font-semibold text-brandBrown mb-1">Full Name *</label>
+          <input id="booking-name" type="text" required placeholder="Enter your full name" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty" />
+        </div>
+
+        <div>
+          <label for="booking-phone" class="block text-xs font-semibold text-brandBrown mb-1">Mobile / WhatsApp Number *</label>
+          <input id="booking-phone" type="tel" required inputmode="numeric" placeholder="10-digit mobile number" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty" />
+        </div>
+
+        <div>
+          <label for="booking-address" class="block text-xs font-semibold text-brandBrown mb-1">Full Delivery Address *</label>
+          <textarea id="booking-address" rows="2" required placeholder="House/Flat No, Street, Landmark..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="booking-city" class="block text-xs font-semibold text-brandBrown mb-1">City *</label>
+            <input id="booking-city" type="text" required placeholder="Your city" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty" />
+          </div>
+          <div>
+            <label for="booking-pincode" class="block text-xs font-semibold text-brandBrown mb-1">Pincode *</label>
+            <input id="booking-pincode" type="text" required inputmode="numeric" placeholder="6-digit pincode" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty" />
+          </div>
+        </div>
+
+        <div>
+          <label for="booking-note" class="block text-xs font-semibold text-brandBrown mb-1">Custom Note (Optional)</label>
+          <input id="booking-note" type="text" placeholder="e.g., Custom letter 'A', pastel pink color..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty" />
+        </div>
+
+        <p id="booking-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+        <button
+          id="btn-submit-booking"
+          type="submit"
+          class="w-full py-3.5 bg-rose-dusty hover:bg-rose-dark text-white rounded-full text-sm font-semibold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+        >
+          <span>Confirm &amp; Book Order</span>
+        </button>
+      </form>
+
+      <!-- Booking Success & Full Receipt View -->
+      <div id="booking-success" class="hidden p-5 sm:p-6 space-y-4">
+        <div class="text-center space-y-1.5">
+          <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </div>
+          <h4 class="font-serif text-2xl font-bold text-brandBrown">Order Booked Successfully!</h4>
+          <p class="text-xs text-brandBrown-light">Save or screenshot your booking receipt below.</p>
+        </div>
+
+        <!-- Printable Receipt Card -->
+        <div id="booking-receipt" class="bg-white rounded-2xl p-4 sm:p-5 border border-cream-300 shadow-sm text-left space-y-3 text-xs">
+          <div class="flex items-center justify-between pb-2.5 border-b border-dashed border-cream-300">
+            <div>
+              <p class="font-serif text-base font-bold text-brandBrown">loopie.vibes</p>
+              <p class="text-[11px] text-brandBrown-muted">Booking Receipt</p>
+            </div>
+            <div class="text-right">
+              <p class="font-bold text-rose-dusty">Order #<span id="booking-order-id">LV-1001</span></p>
+              <p id="receipt-date" class="text-[11px] text-brandBrown-muted"></p>
+            </div>
+          </div>
+
+          <div class="space-y-1 text-brandBrown-light">
+            <p><strong class="text-brandBrown">Customer:</strong> <span id="receipt-customer"></span></p>
+            <p><strong class="text-brandBrown">Mobile:</strong> <span id="receipt-phone"></span></p>
+            <p><strong class="text-brandBrown">Delivery Address:</strong> <span id="receipt-address"></span></p>
+            <p id="receipt-note-row" class="hidden"><strong class="text-brandBrown">Custom Note:</strong> <span id="receipt-note"></span></p>
+          </div>
+
+          <div class="border-t border-dashed border-cream-300 pt-2.5">
+            <p class="font-bold text-brandBrown uppercase tracking-wider text-[10px] mb-1.5">Booked Items</p>
+            <div id="receipt-items" class="space-y-1.5"></div>
+          </div>
+
+          <div class="border-t border-dashed border-cream-300 pt-2.5 space-y-1">
+            <div class="flex justify-between text-brandBrown-muted">
+              <span>Subtotal</span>
+              <span id="receipt-subtotal">₹0</span>
+            </div>
+            <div class="flex justify-between text-brandBrown-muted">
+              <span>Courier Charges (Surat City)</span>
+              <span id="receipt-shipping">₹50</span>
+            </div>
+            <div class="flex justify-between text-sm font-bold text-brandBrown pt-1 border-t border-cream-200">
+              <span>Total</span>
+              <span id="receipt-total" class="text-rose-dusty">₹0</span>
+            </div>
+            <p class="text-[10px] text-brandBrown-muted pt-1">
+              Note: ₹50 courier charge applies to Surat City orders. Outside Surat City courier charges may vary based on location.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-1 flex flex-col gap-2">
+          <button
+            id="btn-print-receipt"
+            type="button"
+            class="w-full py-2.5 bg-brandBrown hover:bg-brandBrown-light text-white rounded-full text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+          >
+            Print / Save Receipt
+          </button>
+          <a
+            id="btn-whatsapp-confirm"
+            href="#"
+            target="_blank"
+            rel="noreferrer"
+            class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full text-xs sm:text-sm font-semibold shadow-sm transition-all flex items-center justify-center gap-2"
+          >
+            <span>Send Quick Confirmation on WhatsApp</span>
+          </a>
+          <button
+            id="btn-booking-done"
+            type="button"
+            class="w-full py-2.5 bg-cream-200 hover:bg-cream-300 text-brandBrown rounded-full text-xs font-semibold transition-colors"
+          >
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Added Toast Notification -->
+  <div id="cart-toast" class="hidden fixed bottom-4 right-4 z-50 bg-brandBrown text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 max-w-xs sm:max-w-sm animate-modal-pop">
+    <span id="cart-toast-text" class="text-xs font-medium truncate">Added to bag</span>
+    <button id="btn-toast-view-cart" type="button" class="px-3 py-1 bg-rose-dusty hover:bg-rose-dark text-white rounded-full text-[11px] font-bold shrink-0 transition-colors">
+      View Bag
+    </button>
+  </div>
+
+  <script defer src="./src/js/data.js"></script>
+  <script defer src="./src/js/wishlist.js"></script>
+  <script defer src="./src/js/cart.js"></script>
+  <script defer src="./src/js/search.js"></script>
+  <script defer src="./src/js/main.js"></script>
+</body>
+</html>
