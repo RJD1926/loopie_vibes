@@ -743,8 +743,7 @@
             <label for="cart-delivery-zone" class="font-semibold text-[11px] uppercase tracking-wider text-brandBrown-muted shrink-0">Delivery Area:</label>
             <select id="cart-delivery-zone" class="px-2.5 py-1 rounded-lg bg-white border border-cream-300 text-xs font-semibold text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty">
               <option value="surat">Surat City (₹50 base)</option>
-              <option value="gujarat">Outside Surat / Gujarat (₹80 base)</option>
-              <option value="india">Rest of India (₹100 base)</option>
+              <option value="india">Outside Surat / All Over India (₹109 base)</option>
             </select>
           </div>
           <div id="cart-shipping-text" class="text-[11px] leading-snug"></div>
@@ -769,7 +768,7 @@
           </div>
 
           <p class="text-[10px] text-brandBrown-muted bg-cream-100 rounded-xl px-3 py-1.5 border border-cream-200">
-            Courier rates update by location &amp; items: Surat ₹50, Gujarat ₹80, Rest of India ₹100 (1–2 items base, 3–5 items +₹20, 6+ items +₹40).
+            Courier Policy: Surat City ₹50 | Outside Surat / All Over India ₹109 (1–2 items base, 3–5 items +₹20, 6+ items +₹40). Remote areas or villages may incur additional charges based on location.
           </p>
 
           <button
@@ -862,7 +861,7 @@
           </div>
           <div id="booking-summary-items" class="space-y-1 text-xs text-brandBrown-light max-h-28 overflow-y-auto"></div>
           <p class="text-[10px] text-brandBrown-muted pt-1.5 border-t border-cream-100">
-            * Courier charges are calculated automatically based on your delivery location and total items.
+            * Surat City: ₹50 | Outside Surat / All Over India: ₹109. For remote areas or villages, courier charges may increase depending on your delivery location.
           </p>
         </div>
 
@@ -870,8 +869,7 @@
           <label for="booking-zone" class="block text-xs font-semibold text-brandBrown mb-1">Delivery Location (Courier Zone) *</label>
           <select id="booking-zone" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty">
             <option value="surat">Surat City (₹50 base)</option>
-            <option value="gujarat">Outside Surat / Gujarat (₹80 base)</option>
-            <option value="india">Rest of India (₹100 base)</option>
+            <option value="india">Outside Surat / All Over India (₹109 base)</option>
           </select>
         </div>
 
@@ -960,15 +958,15 @@
               <span id="receipt-subtotal">₹0</span>
             </div>
             <div class="flex justify-between text-brandBrown-muted">
-              <span>Courier Charges (Surat City)</span>
+              <span id="receipt-shipping-label">Courier Charges</span>
               <span id="receipt-shipping">₹50</span>
             </div>
             <div class="flex justify-between text-sm font-bold text-brandBrown pt-1 border-t border-cream-200">
               <span>Total</span>
               <span id="receipt-total" class="text-rose-dusty">₹0</span>
             </div>
-            <p class="text-[10px] text-brandBrown-muted pt-1">
-              Note: ₹50 courier charge applies to Surat City orders. Outside Surat City courier charges may vary based on location.
+            <p class="text-[10px] text-brandBrown-muted pt-1.5 leading-relaxed">
+              <strong>Courier Policy:</strong> Surat City ₹50 | Outside Surat / All Over India ₹109. For remote areas or villages, final courier charges may increase depending on your exact delivery location.
             </p>
           </div>
         </div>

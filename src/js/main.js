@@ -724,15 +724,16 @@
           throw new Error(data.error || 'Could not place order.');
         }
 
+        const zoneLabel = L.getDeliveryZoneLabel();
         const itemLines = items.map((i) => `- ${i.name} x${i.quantity} (₹${i.price * i.quantity})`).join('\n');
         const waMsg = encodeURIComponent(
           `Hello Loopie Vibes! I just booked Order ${data.orderId}.\nItems:\n${itemLines}\nSubtotal: ₹${
             data.subtotal
-          }\nCourier (Surat City): ₹${data.shipping}\nTotal: ₹${data.total}\nName: ${name}\nPhone: ${phone.slice(
+          }\nCourier (${zoneLabel}): ₹${data.shipping}\nTotal: ₹${data.total}\nName: ${name}\nPhone: ${phone.slice(
             -10
           )}\nAddress: ${address}, ${city} - ${pincode}${
             customNote ? `\nNote: ${customNote}` : ''
-          }\n(Note: ₹50 courier is for Surat City. Outside Surat City courier charges may vary.)`
+          }\n(Courier Policy: Surat City ₹50 | Outside Surat / All Over India ₹109. Remote areas/villages may have extra courier charges based on location.)`
         );
 
         if (orderIdEl) orderIdEl.textContent = data.orderId;
@@ -766,6 +767,7 @@
             .join('');
         }
         setEl('receipt-subtotal', `₹${data.subtotal}`);
+        setEl('receipt-shipping-label', `Courier (${zoneLabel})`);
         setEl('receipt-shipping', `₹${data.shipping}`);
         setEl('receipt-total', `₹${data.total}`);
 

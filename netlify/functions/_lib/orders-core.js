@@ -4,8 +4,7 @@ const ExcelJS = require('exceljs');
 
 const ZONE_BASE_RATES = {
   surat: { label: 'Surat City', base: 50 },
-  gujarat: { label: 'Outside Surat (Gujarat)', base: 80 },
-  india: { label: 'Rest of India', base: 100 },
+  india: { label: 'Outside Surat / All Over India', base: 109 },
 };
 
 function calculateCourier(totalQty, zone) {
@@ -128,7 +127,7 @@ function validateAndBuildOrder(payload, existingOrders) {
 
   const totalQty = normalizedItems.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = normalizedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const deliveryZone = ZONE_BASE_RATES[payload.deliveryZone] ? payload.deliveryZone : 'surat';
+  const deliveryZone = payload.deliveryZone === 'surat' ? 'surat' : payload.deliveryZone ? 'india' : 'surat';
   const shipping = calculateCourier(totalQty, deliveryZone);
   const total = subtotal + shipping;
 

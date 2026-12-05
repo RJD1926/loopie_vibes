@@ -1,8 +1,7 @@
 (function (L) {
   const ZONE_BASE_RATES = {
     surat: { label: 'Surat City', base: 50 },
-    gujarat: { label: 'Outside Surat (Gujarat)', base: 80 },
-    india: { label: 'Rest of India', base: 100 },
+    india: { label: 'Outside Surat / All Over India', base: 109 },
   };
   const STORAGE_KEY = 'loopie_vibes_cart';
   const ZONE_STORAGE_KEY = 'loopie_vibes_zone';
@@ -11,6 +10,7 @@
     try {
       const z = localStorage.getItem(ZONE_STORAGE_KEY);
       if (z && ZONE_BASE_RATES[z]) return z;
+      if (z === 'gujarat') return 'india';
     } catch {}
     return 'surat';
   })();
@@ -200,8 +200,8 @@
 
     const shippingText = document.getElementById('cart-shipping-text');
     if (shippingText) {
-      const extraNote = count >= 3 ? ' (includes multi-item parcel pack)' : '';
-      shippingText.innerHTML = `<span>🚚 <strong>${zoneLabel}: ₹${shipping}</strong>${extraNote} &bull; 1–2 items base rate, 3–5 items +₹20, 6+ items +₹40</span>`;
+      const extraNote = count >= 3 ? ' (multi-item parcel)' : '';
+      shippingText.innerHTML = `<span>🚚 <strong>${zoneLabel}: ₹${shipping}</strong>${extraNote} &bull; Remote/village areas may have extra courier charges.</span>`;
     }
 
     const courierLabelEl = document.getElementById('cart-shipping-label');
