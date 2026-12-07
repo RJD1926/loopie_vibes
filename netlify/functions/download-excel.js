@@ -21,7 +21,7 @@ exports.handler = async (event) => {
     return { statusCode: 401, body: 'Incorrect passcode.' };
   }
 
-  const orders = await readOrders();
+  const orders = await readOrders(event);
   const buffer = await buildWorkbookBuffer(orders, role);
   const filename =
     role === 'maker' ? 'maker_orders.xlsx' : 'delivery_admin_orders.xlsx';

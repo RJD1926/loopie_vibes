@@ -26,7 +26,7 @@ exports.handler = async (event) => {
 
   try {
     const payload = JSON.parse(event.body || '{}');
-    const existingOrders = await readOrders();
+    const existingOrders = await readOrders(event);
     const { error, order } = validateAndBuildOrder(payload, existingOrders);
 
     if (error) {
@@ -38,7 +38,7 @@ exports.handler = async (event) => {
     }
 
     const updated = [order, ...existingOrders];
-    await writeOrders(updated);
+    await writeOrders(updated, event);
 
     return {
       statusCode: 201,
@@ -52,7 +52,7 @@ exports.handler = async (event) => {
       }),
     };
   } catch (err) {
-    console.error('Create order error:', err);
+    console.error('Create order error:', err && err.stack ? err.stack : err);
     return {
       statusCode: 500,
       headers: JSON_HEADERS,

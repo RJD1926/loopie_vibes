@@ -40,20 +40,23 @@ function isNetlifyEnv() {
   return Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
 }
 
-async function getBlobStore() {
-  const { getStore } = await import('@netlify/blobs');
+async function getBlobStore(event) {
+  const { getStore, connectLambda } = await import('@netlify/blobs');
+  if (event && typeof connectLambda === 'function') {
+    connectLambda(event);
+  }
   return getStore('loopie-vibes-orders');
 }
 
-async function readOrders() {
+async function readOrders(event) {
   if (isNetlifyEnv()) {
     try {
-      const store = await getBlobStore();
+      const store = await getBlobStore(event);
       const data = await store.get('orders', { type: 'json' });
       return Array.isArray(data) ? data : [];
     } catch (err) {
-      console.error('Netlify Blobs read error:', err.message);
-      return [];
+      console.error('Netlify Blobs readOrders error:', err && err.stack ? err.stack : err);
+      throw err;
     }
   }
 
@@ -69,9 +72,9 @@ async function readOrders() {
   }
 }
 
-async function writeOrders(orders) {
+async function writeOrders(orders, event) {
   if (isNetlifyEnv()) {
-    const store = await getBlobStore();
+    const store = await getBlobStore(event);
     await store.setJSON('orders', orders);
     return;
   }
@@ -286,13 +289,14 @@ function verifyPasscode(role, passcode) {
   return String(passcode || '').trim() === String(expected).trim();
 }
 
-async function readReviews() {
+async function readReviews(event) {
   if (isNetlifyEnv()) {
     try {
-      const store = await getBlobStore();
+      const store = await getBlobStore(event);
       const data = await store.get('reviews', { type: 'json' });
       return Array.isArray(data) ? data : [];
-    } catch {
+    } catch (err) {
+      console.error('Netlify Blobs readReviews error:', err && err.stack ? err.stack : err);
       return [];
     }
   }
@@ -305,9 +309,9 @@ async function readReviews() {
   }
 }
 
-async function writeReviews(reviews) {
+async function writeReviews(reviews, event) {
   if (isNetlifyEnv()) {
-    const store = await getBlobStore();
+    const store = await getBlobStore(event);
     await store.setJSON('reviews', reviews);
     return;
   }

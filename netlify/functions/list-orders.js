@@ -38,7 +38,7 @@ exports.handler = async (event) => {
     };
   }
 
-  const orders = await readOrders();
+  const orders = await readOrders(event);
   return {
     statusCode: 200,
     headers: JSON_HEADERS,

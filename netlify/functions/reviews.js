@@ -17,7 +17,7 @@ exports.handler = async (event) => {
   }
 
   if (event.httpMethod === 'GET') {
-    const reviews = await readReviews();
+    const reviews = await readReviews(event);
     return {
       statusCode: 200,
       headers: JSON_HEADERS,
@@ -36,16 +36,16 @@ exports.handler = async (event) => {
           body: JSON.stringify({ error }),
         };
       }
-      const existing = await readReviews();
+      const existing = await readReviews(event);
       const updated = [review, ...existing].slice(0, 50);
-      await writeReviews(updated);
+      await writeReviews(updated, event);
       return {
         statusCode: 201,
         headers: JSON_HEADERS,
         body: JSON.stringify({ success: true, review, reviews: updated }),
       };
     } catch (err) {
-      console.error('Review save error:', err);
+      console.error('Review save error:', err && err.stack ? err.stack : err);
       return {
         statusCode: 500,
         headers: JSON_HEADERS,
