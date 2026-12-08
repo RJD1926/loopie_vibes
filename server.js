@@ -23,6 +23,13 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname)));
 
+app.get('/api/payment-config', (req, res) => {
+  res.json({
+    upiId: process.env.UPI_ID || '',
+    upiName: process.env.UPI_NAME || 'Loopie Vibes',
+  });
+});
+
 app.post('/api/create-order', async (req, res) => {
   try {
     const existingOrders = await readOrders();
@@ -36,7 +43,8 @@ app.post('/api/create-order', async (req, res) => {
     res.status(201).json({
       success: true,
       orderId: order.orderId,
-      paymentMethod: order.paymentMethod,
+      paymentStatus: order.paymentStatus,
+      utrNumber: order.utrNumber,
       subtotal: order.subtotal,
       shipping: order.shipping,
       total: order.total,

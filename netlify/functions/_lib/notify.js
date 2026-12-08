@@ -22,6 +22,7 @@ function buildMakerMessage(order) {
     itemLines,
     '',
     `Custom Note: ${order.customNote || '-'}`,
+    `Payment: ${order.paymentStatus || 'PAID (UPI)'}`,
     `Status: ${order.makingStatus || 'Pending'}`,
   ].join('\n');
 }
@@ -46,7 +47,8 @@ function buildDeliveryMessage(order) {
     itemLines,
     '',
     `Custom Note: ${order.customNote || '-'}`,
-    `Payment Method: ${order.paymentMethod || 'Cash on Delivery (COD)'}`,
+    `Payment Status: ${order.paymentStatus || 'PAID (UPI)'}`,
+    `UTR / Ref No.: ${order.utrNumber || '-'}`,
     `Subtotal: ₹${order.subtotal}`,
     `Courier: ₹${order.shipping}`,
     `Total: ₹${order.total}`,

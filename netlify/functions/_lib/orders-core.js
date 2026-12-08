@@ -99,6 +99,8 @@ function validateAndBuildOrder(payload, existingOrders) {
   const city = sanitizeText(payload.city, 80);
   const pincode = sanitizeText(payload.pincode, 12);
   const customNote = sanitizeText(payload.customNote, 250);
+  const paymentCompleted = payload.paymentCompleted === true;
+  const utrNumber = sanitizeText(payload.utrNumber, 30).replace(/\s+/g, '');
 
   if (customerName.length < 2) return { error: 'Please enter your full name.' };
   if (phoneDigits.length < 10 || phoneDigits.length > 12) {
@@ -107,6 +109,9 @@ function validateAndBuildOrder(payload, existingOrders) {
   if (address.length < 5) return { error: 'Please enter your complete delivery address.' };
   if (city.length < 2) return { error: 'Please enter your city.' };
   if (!/^\d{5,6}$/.test(pincode)) return { error: 'Please enter a valid 5 or 6-digit pincode.' };
+  if (!paymentCompleted || !/^[A-Za-z0-9]{10,22}$/.test(utrNumber)) {
+    return { error: 'Please complete UPI payment and enter a valid 12-digit UTR / Transaction ID.' };
+  }
 
   if (!Array.isArray(payload.items) || payload.items.length === 0) {
     return { error: 'Your shopping bag is empty.' };
@@ -155,10 +160,9 @@ function validateAndBuildOrder(payload, existingOrders) {
       subtotal,
       shipping,
       total,
-      paymentMethod:
-        payload.paymentMethod === 'Pay via UPI on Confirmation'
-          ? 'Pay via UPI on Confirmation'
-          : 'Cash on Delivery (COD)',
+      paymentMethod: 'Online UPI',
+      paymentStatus: 'PAID (UPI)',
+      utrNumber,
       makingStatus: 'Pending',
       deliveryStatus: 'New',
     },
@@ -223,7 +227,8 @@ async function buildWorkbookBuffer(orders, role) {
       { header: 'Subtotal (₹)', key: 'subtotal', width: 13 },
       { header: 'Courier (₹)', key: 'shipping', width: 13 },
       { header: 'Total (₹)', key: 'total', width: 13 },
-      { header: 'Payment Method', key: 'paymentMethod', width: 26 },
+      { header: 'Payment Status', key: 'paymentStatus', width: 16 },
+      { header: 'UTR / Ref No.', key: 'utrNumber', width: 22 },
       { header: 'Delivery Status', key: 'status', width: 16 },
     ];
 
@@ -248,7 +253,8 @@ async function buildWorkbookBuffer(orders, role) {
         subtotal: Number(order.subtotal.toFixed(2)),
         shipping: Number(order.shipping.toFixed(2)),
         total: Number(order.total.toFixed(2)),
-        paymentMethod: order.paymentMethod || 'Cash on Delivery (COD)',
+        paymentStatus: order.paymentStatus || 'PAID (UPI)',
+        utrNumber: order.utrNumber || '-',
         status: order.deliveryStatus || 'New',
       });
     });

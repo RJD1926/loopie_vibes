@@ -900,14 +900,6 @@
         </div>
 
         <div>
-          <label for="booking-payment-method" class="block text-xs font-semibold text-brandBrown mb-1">Payment Method *</label>
-          <select id="booking-payment-method" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty">
-            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
-            <option value="Pay via UPI on Confirmation">Pay via UPI on Confirmation</option>
-          </select>
-        </div>
-
-        <div>
           <label for="booking-note" class="block text-xs font-semibold text-brandBrown mb-1">Custom Note (Optional)</label>
           <input id="booking-note" type="text" placeholder="e.g., Custom letter 'A', pastel pink color..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty" />
         </div>
@@ -919,9 +911,65 @@
           type="submit"
           class="w-full py-3.5 bg-rose-dusty hover:bg-rose-dark text-white rounded-full text-sm font-semibold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-60"
         >
-          <span>Confirm &amp; Book Order</span>
+          <span>Proceed to Payment &rarr;</span>
         </button>
       </form>
+
+      <!-- Step 2: UPI Payment Gate (Required Before Booking) -->
+      <div id="booking-payment-step" class="hidden p-5 sm:p-6 space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-cream-200 text-center space-y-2.5">
+          <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-rose-dusty bg-rose-light px-3 py-1 rounded-full">
+            Step 2 of 2 &bull; Complete Payment
+          </span>
+          <p class="text-xs text-brandBrown-muted">Amount Payable</p>
+          <p id="payment-amount-display" class="font-serif text-3xl font-bold text-brandBrown">₹0</p>
+
+          <div id="upi-qr-wrap" class="hidden pt-2 space-y-2">
+            <img id="upi-qr-img" src="" alt="Scan UPI QR to Pay" class="w-40 h-40 mx-auto rounded-xl border border-cream-200 bg-white p-1.5" />
+            <p class="text-xs text-brandBrown-light">
+              UPI ID: <strong id="upi-id-text" class="text-brandBrown select-all"></strong>
+            </p>
+            <a id="btn-open-upi-app" href="#" class="inline-flex items-center justify-center px-5 py-2 bg-brandBrown hover:bg-brandBrown-light text-white rounded-full text-xs font-semibold transition-colors">
+              Pay via UPI App (GPay / PhonePe / Paytm)
+            </a>
+          </div>
+
+          <p id="upi-fallback-note" class="text-xs text-brandBrown-light bg-cream-100 rounded-xl p-3 border border-cream-200">
+            Scan &amp; pay via UPI (GPay / PhonePe / Paytm) to Loopie Vibes, then enter your 12-digit Transaction / UTR number below to confirm your order.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label for="booking-utr" class="block text-xs font-semibold text-brandBrown mb-1">UPI Transaction / UTR Number (12 digits) *</label>
+            <input id="booking-utr" type="text" inputmode="numeric" placeholder="e.g., 412345678901" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty" />
+          </div>
+
+          <label class="flex items-start gap-2.5 text-xs text-brandBrown-light cursor-pointer">
+            <input id="booking-paid-check" type="checkbox" class="mt-0.5 rounded border-cream-300 text-rose-dusty focus:ring-rose-dusty" />
+            <span>I have completed the UPI payment and entered the correct UTR / Transaction ID.</span>
+          </label>
+        </div>
+
+        <p id="payment-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+        <div class="flex gap-2.5">
+          <button
+            id="btn-back-to-details"
+            type="button"
+            class="px-5 py-3 bg-cream-200 hover:bg-cream-300 text-brandBrown rounded-full text-xs font-semibold transition-colors shrink-0"
+          >
+            &larr; Back
+          </button>
+          <button
+            id="btn-complete-booking"
+            type="button"
+            class="flex-1 py-3 bg-rose-dusty hover:bg-rose-dark text-white rounded-full text-xs sm:text-sm font-semibold shadow-md hover:shadow-lg transition-all disabled:opacity-60"
+          >
+            Verify Payment &amp; Book Order
+          </button>
+        </div>
+      </div>
 
       <!-- Booking Success & Full Receipt View -->
       <div id="booking-success" class="hidden p-5 sm:p-6 space-y-4">
@@ -953,7 +1001,7 @@
             <p><strong class="text-brandBrown">Mobile:</strong> <span id="receipt-phone"></span></p>
             <p><strong class="text-brandBrown">Delivery Address:</strong> <span id="receipt-address"></span></p>
             <p id="receipt-note-row" class="hidden"><strong class="text-brandBrown">Custom Note:</strong> <span id="receipt-note"></span></p>
-            <p><strong class="text-brandBrown">Payment:</strong> <span id="receipt-payment-method">Cash on Delivery (COD)</span></p>
+            <p><strong class="text-brandBrown">Payment Status:</strong> <span id="receipt-payment-status" class="font-bold text-emerald-700">PAID (UPI)</span> &bull; <strong class="text-brandBrown">UTR:</strong> <span id="receipt-utr"></span></p>
           </div>
 
           <div class="border-t border-dashed border-cream-300 pt-2.5">

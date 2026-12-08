@@ -50,7 +50,8 @@ exports.handler = async (event) => {
       body: JSON.stringify({
         success: true,
         orderId: order.orderId,
-        paymentMethod: order.paymentMethod,
+        paymentStatus: order.paymentStatus,
+        utrNumber: order.utrNumber,
         subtotal: order.subtotal,
         shipping: order.shipping,
         total: order.total,

@@ -105,7 +105,8 @@
                 <td class="py-3.5 px-4 text-xs text-brandBrown-light">${escapeHtml(o.customNote || '-')}</td>
                 <td class="py-3.5 px-4 font-bold text-brandBrown whitespace-nowrap">₹${Number(o.total)}</td>
                 <td class="py-3.5 px-4 text-xs whitespace-nowrap">
-                  <span class="inline-block px-2 py-0.5 rounded-full font-semibold bg-cream-200 text-brandBrown">${escapeHtml(o.paymentMethod || 'Cash on Delivery (COD)')}</span>
+                  <span class="inline-block px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-800">${escapeHtml(o.paymentStatus || 'PAID (UPI)')}</span>
+                  <div class="text-[10px] text-brandBrown-muted mt-0.5">UTR: ${escapeHtml(o.utrNumber || '-')}</div>
                 </td>
               </tr>
             `;

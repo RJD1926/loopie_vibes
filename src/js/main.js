@@ -634,6 +634,7 @@
 
     const modal = document.getElementById('booking-modal');
     const form = document.getElementById('booking-form');
+    const payStep = document.getElementById('booking-payment-step');
     const success = document.getElementById('booking-success');
     const errorEl = document.getElementById('booking-error');
     if (!modal || !form || !success) return;
@@ -642,6 +643,7 @@
     if (errorEl) errorEl.classList.add('hidden');
 
     form.classList.remove('hidden');
+    if (payStep) payStep.classList.add('hidden');
     success.classList.add('hidden');
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
@@ -656,23 +658,37 @@
 
   function initBookingForm() {
     const form = document.getElementById('booking-form');
+    const payStep = document.getElementById('booking-payment-step');
+    const backBtn = document.getElementById('btn-back-to-details');
+    const completeBtn = document.getElementById('btn-complete-booking');
     if (!form) return;
 
+    let pendingOrderDetails = null;
+    let cachedUpiConfig = null;
+
+    async function loadUpiConfig() {
+      if (cachedUpiConfig) return cachedUpiConfig;
+      try {
+        const res = await fetch(`${getApiBaseUrl()}/api/payment-config`);
+        if (res.ok) {
+          cachedUpiConfig = await res.json();
+          return cachedUpiConfig;
+        }
+      } catch {}
+      return { upiId: '', upiName: 'Loopie Vibes' };
+    }
+
+    // Step 1: Validate customer details -> proceed to Payment Step (do NOT book yet)
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const errorEl = document.getElementById('booking-error');
-      const submitBtn = document.getElementById('btn-submit-booking');
-      const successEl = document.getElementById('booking-success');
-      const orderIdEl = document.getElementById('booking-order-id');
-      const waBtn = document.getElementById('btn-whatsapp-confirm');
-
+      const payErrorEl = document.getElementById('payment-error');
       const name = document.getElementById('booking-name')?.value.trim() || '';
       const phone = (document.getElementById('booking-phone')?.value || '').replace(/\D/g, '');
       const address = document.getElementById('booking-address')?.value.trim() || '';
       const city = document.getElementById('booking-city')?.value.trim() || '';
       const pincode = document.getElementById('booking-pincode')?.value.trim() || '';
       const customNote = document.getElementById('booking-note')?.value.trim() || '';
-      const paymentMethod = document.getElementById('booking-payment-method')?.value || 'Cash on Delivery (COD)';
 
       const showError = (msg) => {
         if (!errorEl) return;
@@ -686,21 +702,86 @@
       if (city.length < 2) return showError('Please enter your city.');
       if (!/^\d{5,6}$/.test(pincode)) return showError('Please enter a valid 5 or 6-digit pincode.');
 
-      if (errorEl) errorEl.classList.add('hidden');
       const items = L.getCartItems();
       if (!items.length) return showError('Your shopping bag is empty.');
+      if (errorEl) errorEl.classList.add('hidden');
+      if (payErrorEl) payErrorEl.classList.add('hidden');
 
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Booking Order...';
+      const totals = L.getCartTotals();
+      pendingOrderDetails = {
+        name,
+        phone,
+        address,
+        city,
+        pincode,
+        deliveryZone: L.getDeliveryZone(),
+        customNote,
+        items,
+        totals,
+      };
+
+      const amountEl = document.getElementById('payment-amount-display');
+      if (amountEl) amountEl.textContent = `₹${totals.total}`;
+
+      const upi = await loadUpiConfig();
+      const qrWrap = document.getElementById('upi-qr-wrap');
+      const qrImg = document.getElementById('upi-qr-img');
+      const upiIdText = document.getElementById('upi-id-text');
+      const upiLink = document.getElementById('btn-open-upi-app');
+      const fallbackNote = document.getElementById('upi-fallback-note');
+
+      if (upi.upiId && qrWrap && qrImg && upiIdText && upiLink) {
+        const upiUri = `upi://pay?pa=${encodeURIComponent(upi.upiId)}&pn=${encodeURIComponent(
+          upi.upiName || 'Loopie Vibes'
+        )}&am=${totals.total}&cu=INR&tn=${encodeURIComponent('Loopie Vibes Crochet Order')}`;
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUri)}`;
+        upiIdText.textContent = upi.upiId;
+        upiLink.href = upiUri;
+        qrWrap.classList.remove('hidden');
+        if (fallbackNote) fallbackNote.classList.add('hidden');
+      } else {
+        if (qrWrap) qrWrap.classList.add('hidden');
+        if (fallbackNote) fallbackNote.classList.remove('hidden');
       }
 
-      const resetSubmitBtn = () => {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Confirm & Book Order';
-        }
+      form.classList.add('hidden');
+      if (payStep) payStep.classList.remove('hidden');
+    });
+
+    backBtn?.addEventListener('click', () => {
+      if (payStep) payStep.classList.add('hidden');
+      form.classList.remove('hidden');
+    });
+
+    // Step 2: Verify UTR & Paid checkbox -> ONLY THEN book order
+    completeBtn?.addEventListener('click', async () => {
+      if (!pendingOrderDetails) return;
+      const utrInput = document.getElementById('booking-utr');
+      const paidCheck = document.getElementById('booking-paid-check');
+      const payErrorEl = document.getElementById('payment-error');
+      const successEl = document.getElementById('booking-success');
+      const orderIdEl = document.getElementById('booking-order-id');
+      const waBtn = document.getElementById('btn-whatsapp-confirm');
+
+      const showPayError = (msg) => {
+        if (!payErrorEl) return;
+        payErrorEl.textContent = msg;
+        payErrorEl.classList.remove('hidden');
       };
+
+      const utrNumber = (utrInput?.value || '').trim().replace(/\s+/g, '');
+      if (!/^[A-Za-z0-9]{10,22}$/.test(utrNumber)) {
+        return showPayError('Please enter a valid 12-digit UPI UTR / Transaction ID after paying.');
+      }
+      if (!paidCheck?.checked) {
+        return showPayError('Please confirm that you have completed the UPI payment.');
+      }
+
+      if (payErrorEl) payErrorEl.classList.add('hidden');
+      completeBtn.disabled = true;
+      completeBtn.textContent = 'Booking Order...';
+
+      const { name, phone, address, city, pincode, deliveryZone, customNote, items } = pendingOrderDetails;
 
       try {
         const res = await fetch(`${getApiBaseUrl()}/api/create-order`, {
@@ -712,9 +793,10 @@
             address,
             city,
             pincode,
-            deliveryZone: L.getDeliveryZone(),
-            paymentMethod,
+            deliveryZone,
             customNote,
+            paymentCompleted: true,
+            utrNumber,
             items: items.map((i) => ({ id: i.id, quantity: i.quantity })),
           }),
         });
@@ -724,14 +806,14 @@
           throw new Error(data.error || 'Could not place order.');
         }
 
-        const zoneLabel = L.getDeliveryZoneLabel();
+        const zoneLabel = L.getDeliveryZoneLabel(deliveryZone);
         const itemLines = items.map((i) => `- ${i.name} x${i.quantity} (₹${i.price * i.quantity})`).join('\n');
         const waMsg = encodeURIComponent(
-          `Hello Loopie Vibes! I just booked Order ${data.orderId}.\nPayment: ${
-            data.paymentMethod || paymentMethod
-          }\nItems:\n${itemLines}\nSubtotal: ₹${data.subtotal}\nCourier (${zoneLabel}): ₹${
-            data.shipping
-          }\nTotal: ₹${data.total}\nName: ${name}\nPhone: ${phone.slice(
+          `Hello Loopie Vibes! I completed UPI payment for Order ${data.orderId}.\nPayment: ${
+            data.paymentStatus || 'PAID (UPI)'
+          }\nUTR / Ref: ${data.utrNumber}\nItems:\n${itemLines}\nSubtotal: ₹${
+            data.subtotal
+          }\nCourier (${zoneLabel}): ₹${data.shipping}\nTotal Paid: ₹${data.total}\nName: ${name}\nPhone: ${phone.slice(
             -10
           )}\nAddress: ${address}, ${city} - ${pincode}${
             customNote ? `\nNote: ${customNote}` : ''
@@ -749,7 +831,8 @@
         setEl('receipt-customer', name);
         setEl('receipt-phone', phone.slice(-10));
         setEl('receipt-address', `${address}, ${city} - ${pincode}`);
-        setEl('receipt-payment-method', data.paymentMethod || paymentMethod);
+        setEl('receipt-payment-status', data.paymentStatus || 'PAID (UPI)');
+        setEl('receipt-utr', data.utrNumber || utrNumber);
         const noteRow = document.getElementById('receipt-note-row');
         if (noteRow) {
           noteRow.classList.toggle('hidden', !customNote);
@@ -775,16 +858,20 @@
 
         L.clearCart();
         form.reset();
-        form.classList.add('hidden');
+        if (utrInput) utrInput.value = '';
+        if (paidCheck) paidCheck.checked = false;
+        pendingOrderDetails = null;
+        if (payStep) payStep.classList.add('hidden');
         if (successEl) successEl.classList.remove('hidden');
       } catch (err) {
         const msg =
           err && err.message === 'Failed to fetch'
             ? 'Backend server is not running. Please run "npm start" in terminal and try again.'
             : err.message || 'Server error. Please try again.';
-        showError(msg);
+        showPayError(msg);
       } finally {
-        resetSubmitBtn();
+        completeBtn.disabled = false;
+        completeBtn.textContent = 'Verify Payment & Book Order';
       }
     });
   }
