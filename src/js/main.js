@@ -834,19 +834,15 @@
           }),
         }).catch((emailErr) => console.error('Web3Forms email error:', emailErr));
         const waMsg = encodeURIComponent(
-          `Hello Loopie Vibes! I just booked Order ${data.orderId}.\n\nItems:\n${itemLines}\n\nSubtotal: ₹${
-            data.subtotal
-          }\nCourier (${zoneLabel}): ₹${data.shipping}\nTotal: ₹${data.total}\nPayment: ${
-            data.paymentStatus || 'PAID (UPI)'
-          }\nUTR / Ref: ${data.utrNumber || utrNumber}\n\nCustomer: ${name}\nPhone: ${phone.slice(
-            -10
-          )}\nAddress: ${address}, ${city} - ${pincode}${
-            customNote ? `\nNote: ${customNote}` : ''
-          }`
+          `Hello Loopie Vibes! I just booked Order ${data.orderId}\n\nItems:\n${itemLines}`
         );
+        const waUrl = `https://wa.me/919909435837?text=${waMsg}`;
 
         if (orderIdEl) orderIdEl.textContent = data.orderId;
-        if (waBtn) waBtn.href = `https://wa.me/918141953998?text=${waMsg}`;
+        if (waBtn) waBtn.href = waUrl;
+
+        // Automatically open WhatsApp with order items on every buy
+        window.open(waUrl, '_blank', 'noopener');
 
         const setEl = (id, val) => {
           const el = document.getElementById(id);
