@@ -834,15 +834,15 @@
           }),
         }).catch((emailErr) => console.error('Web3Forms email error:', emailErr));
         const waMsg = encodeURIComponent(
-          `Hello Loopie Vibes! I completed UPI payment for Order ${data.orderId}.\nPayment: ${
-            data.paymentStatus || 'PAID (UPI)'
-          }\nUTR / Ref: ${data.utrNumber}\nItems:\n${itemLines}\nSubtotal: ₹${
+          `Hello Loopie Vibes! I just booked Order ${data.orderId}.\n\nItems:\n${itemLines}\n\nSubtotal: ₹${
             data.subtotal
-          }\nCourier (${zoneLabel}): ₹${data.shipping}\nTotal Paid: ₹${data.total}\nName: ${name}\nPhone: ${phone.slice(
+          }\nCourier (${zoneLabel}): ₹${data.shipping}\nTotal: ₹${data.total}\nPayment: ${
+            data.paymentStatus || 'PAID (UPI)'
+          }\nUTR / Ref: ${data.utrNumber || utrNumber}\n\nCustomer: ${name}\nPhone: ${phone.slice(
             -10
           )}\nAddress: ${address}, ${city} - ${pincode}${
             customNote ? `\nNote: ${customNote}` : ''
-          }\n(Courier Policy: Surat City ₹50 | Outside Surat / All Over India ₹109. Remote areas/villages may have extra courier charges based on location.)`
+          }`
         );
 
         if (orderIdEl) orderIdEl.textContent = data.orderId;
