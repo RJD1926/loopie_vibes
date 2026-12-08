@@ -911,7 +911,7 @@
           type="submit"
           class="w-full py-3.5 bg-rose-dusty hover:bg-rose-dark text-white rounded-full text-sm font-semibold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-60"
         >
-          <span>Confirm &amp; Book Order</span>
+          <span>Pay &amp; Confirm Order</span>
         </button>
       </form>
 
@@ -945,6 +945,7 @@
             <p><strong class="text-brandBrown">Mobile:</strong> <span id="receipt-phone"></span></p>
             <p><strong class="text-brandBrown">Delivery Address:</strong> <span id="receipt-address"></span></p>
             <p id="receipt-note-row" class="hidden"><strong class="text-brandBrown">Custom Note:</strong> <span id="receipt-note"></span></p>
+            <p><strong class="text-brandBrown">Payment Status:</strong> <span id="receipt-payment-status" class="font-bold text-emerald-700">PAID</span> &bull; <strong class="text-brandBrown">Payment ID:</strong> <span id="receipt-payment-id"></span></p>
           </div>
 
           <div class="border-t border-dashed border-cream-300 pt-2.5">
@@ -1008,6 +1009,7 @@
     </button>
   </div>
 
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script defer src="./src/js/data.js"></script>
   <script defer src="./src/js/wishlist.js"></script>
   <script defer src="./src/js/cart.js"></script>
