@@ -672,6 +672,7 @@
       const city = document.getElementById('booking-city')?.value.trim() || '';
       const pincode = document.getElementById('booking-pincode')?.value.trim() || '';
       const customNote = document.getElementById('booking-note')?.value.trim() || '';
+      const paymentMethod = document.getElementById('booking-payment-method')?.value || 'Cash on Delivery (COD)';
 
       const showError = (msg) => {
         if (!errorEl) return;
@@ -691,158 +692,98 @@
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Opening Payment...';
+        submitBtn.textContent = 'Booking Order...';
       }
-
-      const orderPayload = {
-        name,
-        phone,
-        address,
-        city,
-        pincode,
-        deliveryZone: L.getDeliveryZone(),
-        customNote,
-        items: items.map((i) => ({ id: i.id, quantity: i.quantity })),
-      };
 
       const resetSubmitBtn = () => {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Pay & Confirm Order';
+          submitBtn.textContent = 'Confirm & Book Order';
         }
       };
 
       try {
-        const apiBase = getApiBaseUrl();
-        const payRes = await fetch(`${apiBase}/api/create-payment-order`, {
+        const res = await fetch(`${getApiBaseUrl()}/api/create-order`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(orderPayload),
-        });
-
-        const payData = await payRes.json();
-        if (!payRes.ok) {
-          throw new Error(payData.error || 'Could not initiate payment.');
-        }
-
-        if (typeof window.Razorpay !== 'function') {
-          throw new Error('Razorpay Checkout failed to load. Please refresh and try again.');
-        }
-
-        const rzp = new window.Razorpay({
-          key: payData.keyId,
-          amount: payData.amount,
-          currency: payData.currency || 'INR',
-          name: 'Loopie Vibes',
-          description: 'Handmade Crochet Order',
-          order_id: payData.razorpayOrderId,
-          prefill: {
+          body: JSON.stringify({
             name,
-            contact: phone.slice(-10),
-          },
-          theme: {
-            color: '#B96C78',
-          },
-          modal: {
-            ondismiss: () => {
-              showError('Payment cancelled. Please complete payment to book your order.');
-              resetSubmitBtn();
-            },
-          },
-          handler: async (rpResponse) => {
-            if (submitBtn) submitBtn.textContent = 'Verifying Payment...';
-            try {
-              const verifyRes = await fetch(`${apiBase}/api/verify-payment-and-book`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  razorpay_order_id: rpResponse.razorpay_order_id,
-                  razorpay_payment_id: rpResponse.razorpay_payment_id,
-                  razorpay_signature: rpResponse.razorpay_signature,
-                  orderData: orderPayload,
-                }),
-              });
-
-              const data = await verifyRes.json();
-              if (!verifyRes.ok) {
-                throw new Error(data.error || 'Payment verification failed.');
-              }
-
-              const zoneLabel = L.getDeliveryZoneLabel();
-              const itemLines = items.map((i) => `- ${i.name} x${i.quantity} (₹${i.price * i.quantity})`).join('\n');
-              const waMsg = encodeURIComponent(
-                `Hello Loopie Vibes! I just completed payment for Order ${data.orderId}.\nPayment ID: ${
-                  data.paymentId
-                } (${data.paymentStatus})\nItems:\n${itemLines}\nSubtotal: ₹${
-                  data.subtotal
-                }\nCourier (${zoneLabel}): ₹${data.shipping}\nTotal Paid: ₹${data.total}\nName: ${name}\nPhone: ${phone.slice(
-                  -10
-                )}\nAddress: ${address}, ${city} - ${pincode}${
-                  customNote ? `\nNote: ${customNote}` : ''
-                }\n(Courier Policy: Surat City ₹50 | Outside Surat / All Over India ₹109. Remote areas/villages may have extra courier charges based on location.)`
-              );
-
-              if (orderIdEl) orderIdEl.textContent = data.orderId;
-              if (waBtn) waBtn.href = `https://wa.me/918141953998?text=${waMsg}`;
-
-              const setEl = (id, val) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = val;
-              };
-              setEl('receipt-date', new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }));
-              setEl('receipt-customer', name);
-              setEl('receipt-phone', phone.slice(-10));
-              setEl('receipt-address', `${address}, ${city} - ${pincode}`);
-              setEl('receipt-payment-status', data.paymentStatus || 'PAID');
-              setEl('receipt-payment-id', data.paymentId || '-');
-              const noteRow = document.getElementById('receipt-note-row');
-              if (noteRow) {
-                noteRow.classList.toggle('hidden', !customNote);
-                setEl('receipt-note', customNote);
-              }
-              const receiptItemsEl = document.getElementById('receipt-items');
-              if (receiptItemsEl) {
-                receiptItemsEl.innerHTML = items
-                  .map(
-                    (i) =>
-                      `<div class="flex justify-between gap-2 text-brandBrown"><span>${L.escapeHtml(
-                        i.name
-                      )} &times; ${i.quantity}</span><span class="font-semibold shrink-0">₹${
-                        i.price * i.quantity
-                      }</span></div>`
-                  )
-                  .join('');
-              }
-              setEl('receipt-subtotal', `₹${data.subtotal}`);
-              setEl('receipt-shipping-label', `Courier (${zoneLabel})`);
-              setEl('receipt-shipping', `₹${data.shipping}`);
-              setEl('receipt-total', `₹${data.total}`);
-
-              L.clearCart();
-              form.reset();
-              form.classList.add('hidden');
-              if (successEl) successEl.classList.remove('hidden');
-            } catch (verifyErr) {
-              showError(verifyErr.message || 'Payment verification failed.');
-            } finally {
-              resetSubmitBtn();
-            }
-          },
+            phone,
+            address,
+            city,
+            pincode,
+            deliveryZone: L.getDeliveryZone(),
+            paymentMethod,
+            customNote,
+            items: items.map((i) => ({ id: i.id, quantity: i.quantity })),
+          }),
         });
 
-        rzp.on('payment.failed', (failResp) => {
-          const reason = failResp?.error?.description || 'Payment failed. Please try again.';
-          showError(reason);
-          resetSubmitBtn();
-        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Could not place order.');
+        }
 
-        rzp.open();
+        const zoneLabel = L.getDeliveryZoneLabel();
+        const itemLines = items.map((i) => `- ${i.name} x${i.quantity} (₹${i.price * i.quantity})`).join('\n');
+        const waMsg = encodeURIComponent(
+          `Hello Loopie Vibes! I just booked Order ${data.orderId}.\nPayment: ${
+            data.paymentMethod || paymentMethod
+          }\nItems:\n${itemLines}\nSubtotal: ₹${data.subtotal}\nCourier (${zoneLabel}): ₹${
+            data.shipping
+          }\nTotal: ₹${data.total}\nName: ${name}\nPhone: ${phone.slice(
+            -10
+          )}\nAddress: ${address}, ${city} - ${pincode}${
+            customNote ? `\nNote: ${customNote}` : ''
+          }\n(Courier Policy: Surat City ₹50 | Outside Surat / All Over India ₹109. Remote areas/villages may have extra courier charges based on location.)`
+        );
+
+        if (orderIdEl) orderIdEl.textContent = data.orderId;
+        if (waBtn) waBtn.href = `https://wa.me/918141953998?text=${waMsg}`;
+
+        const setEl = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+        setEl('receipt-date', new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }));
+        setEl('receipt-customer', name);
+        setEl('receipt-phone', phone.slice(-10));
+        setEl('receipt-address', `${address}, ${city} - ${pincode}`);
+        setEl('receipt-payment-method', data.paymentMethod || paymentMethod);
+        const noteRow = document.getElementById('receipt-note-row');
+        if (noteRow) {
+          noteRow.classList.toggle('hidden', !customNote);
+          setEl('receipt-note', customNote);
+        }
+        const receiptItemsEl = document.getElementById('receipt-items');
+        if (receiptItemsEl) {
+          receiptItemsEl.innerHTML = items
+            .map(
+              (i) =>
+                `<div class="flex justify-between gap-2 text-brandBrown"><span>${L.escapeHtml(
+                  i.name
+                )} &times; ${i.quantity}</span><span class="font-semibold shrink-0">₹${
+                  i.price * i.quantity
+                }</span></div>`
+            )
+            .join('');
+        }
+        setEl('receipt-subtotal', `₹${data.subtotal}`);
+        setEl('receipt-shipping-label', `Courier (${zoneLabel})`);
+        setEl('receipt-shipping', `₹${data.shipping}`);
+        setEl('receipt-total', `₹${data.total}`);
+
+        L.clearCart();
+        form.reset();
+        form.classList.add('hidden');
+        if (successEl) successEl.classList.remove('hidden');
       } catch (err) {
         const msg =
           err && err.message === 'Failed to fetch'
             ? 'Backend server is not running. Please run "npm start" in terminal and try again.'
             : err.message || 'Server error. Please try again.';
         showError(msg);
+      } finally {
         resetSubmitBtn();
       }
     });

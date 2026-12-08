@@ -1,6 +1,5 @@
 const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
 const ExcelJS = require('exceljs');
 
 const ZONE_BASE_RATES = {
@@ -89,26 +88,7 @@ function sanitizeText(val, maxLen = 200) {
   return String(val || '').trim().replace(/\s+/g, ' ').slice(0, maxLen);
 }
 
-function verifyRazorpaySignature({ razorpay_order_id, razorpay_payment_id, razorpay_signature }) {
-  const secret = process.env.RAZORPAY_KEY_SECRET;
-  if (!secret) {
-    throw new Error('RAZORPAY_KEY_SECRET is not configured.');
-  }
-  if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
-    return false;
-  }
-  const expected = crypto
-    .createHmac('sha256', secret)
-    .update(`${razorpay_order_id}|${razorpay_payment_id}`)
-    .digest('hex');
-
-  const expectedBuf = Buffer.from(expected, 'utf8');
-  const actualBuf = Buffer.from(String(razorpay_signature), 'utf8');
-  if (expectedBuf.length !== actualBuf.length) return false;
-  return crypto.timingSafeEqual(expectedBuf, actualBuf);
-}
-
-function validateAndBuildOrder(payload, existingOrders, paymentInfo = null) {
+function validateAndBuildOrder(payload, existingOrders) {
   if (!payload || typeof payload !== 'object') {
     return { error: 'Invalid order payload.' };
   }
@@ -175,9 +155,10 @@ function validateAndBuildOrder(payload, existingOrders, paymentInfo = null) {
       subtotal,
       shipping,
       total,
-      paymentStatus: paymentInfo?.paymentStatus || 'PAID',
-      paymentId: paymentInfo?.paymentId || '-',
-      razorpayOrderId: paymentInfo?.razorpayOrderId || '-',
+      paymentMethod:
+        payload.paymentMethod === 'Pay via UPI on Confirmation'
+          ? 'Pay via UPI on Confirmation'
+          : 'Cash on Delivery (COD)',
       makingStatus: 'Pending',
       deliveryStatus: 'New',
     },
@@ -242,8 +223,7 @@ async function buildWorkbookBuffer(orders, role) {
       { header: 'Subtotal (₹)', key: 'subtotal', width: 13 },
       { header: 'Courier (₹)', key: 'shipping', width: 13 },
       { header: 'Total (₹)', key: 'total', width: 13 },
-      { header: 'Payment Status', key: 'paymentStatus', width: 16 },
-      { header: 'Payment ID', key: 'paymentId', width: 24 },
+      { header: 'Payment Method', key: 'paymentMethod', width: 26 },
       { header: 'Delivery Status', key: 'status', width: 16 },
     ];
 
@@ -268,8 +248,7 @@ async function buildWorkbookBuffer(orders, role) {
         subtotal: Number(order.subtotal.toFixed(2)),
         shipping: Number(order.shipping.toFixed(2)),
         total: Number(order.total.toFixed(2)),
-        paymentStatus: order.paymentStatus || 'PAID',
-        paymentId: order.paymentId || '-',
+        paymentMethod: order.paymentMethod || 'Cash on Delivery (COD)',
         status: order.deliveryStatus || 'New',
       });
     });
@@ -374,7 +353,6 @@ module.exports = {
   readOrders,
   writeOrders,
   validateAndBuildOrder,
-  verifyRazorpaySignature,
   buildWorkbookBuffer,
   ensureLocalExcelFiles,
   filterOrdersForRole,
