@@ -8,13 +8,13 @@ function formatIstDate(iso) {
   });
 }
 
-function buildMakerEmailText(order) {
+function buildMakerMessage(order) {
   const itemLines = order.items
     .map((i) => `- ${i.name} x ${i.quantity}`)
     .join('\n');
 
   return [
-    'New Crochet Order to Make! (Loopie Vibes)',
+    '🧶 New Crochet Order to Make! (Loopie Vibes)',
     `Order ID: ${order.orderId}`,
     `Date: ${formatIstDate(order.createdAt)}`,
     '',
@@ -26,13 +26,13 @@ function buildMakerEmailText(order) {
   ].join('\n');
 }
 
-function buildDeliveryEmailText(order) {
+function buildDeliveryMessage(order) {
   const itemLines = order.items
     .map((i) => `- ${i.name} x ${i.quantity} (₹${i.price * i.quantity})`)
     .join('\n');
 
   return [
-    'New Parcel & Delivery Order! (Loopie Vibes)',
+    '📦 New Parcel & Delivery Order! (Loopie Vibes)',
     `Order ID: ${order.orderId}`,
     `Date: ${formatIstDate(order.createdAt)}`,
     '',
@@ -75,7 +75,7 @@ async function sendSplitEmails(order) {
       from: `"Loopie Vibes" <${smtpUser}>`,
       to: makerEmail,
       subject: `New Crochet Order to Make #${order.orderId}`,
-      text: buildMakerEmailText(order),
+      text: buildMakerMessage(order),
     });
     results.maker = { sent: true };
   } catch (err) {
@@ -88,7 +88,7 @@ async function sendSplitEmails(order) {
       from: `"Loopie Vibes" <${smtpUser}>`,
       to: deliveryEmail,
       subject: `New Delivery Order #${order.orderId} - ${order.customer.name}`,
-      text: buildDeliveryEmailText(order),
+      text: buildDeliveryMessage(order),
     });
     results.delivery = { sent: true };
   } catch (err) {
@@ -99,67 +99,113 @@ async function sendSplitEmails(order) {
   return results;
 }
 
-async function sendOptionalPhoneAlerts(order) {
-  const results = {};
+async function sendCallMeBot(phone, apiKey, text) {
+  const cleanPhone = String(phone || '').replace(/\D/g, '');
+  if (!cleanPhone || !apiKey) {
+    return { skipped: true };
+  }
+  const url = `https://api.callmebot.com/whatsapp.php?phone=${cleanPhone}&text=${encodeURIComponent(
+    text
+  )}&apikey=${encodeURIComponent(apiKey)}`;
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`CallMeBot (${res.status})`);
+  }
+  return { sent: true };
+}
 
-  // Optional Telegram Bot Alert (Zero KYC)
-  const tgToken = process.env.TELEGRAM_BOT_TOKEN;
-  const tgChatId = process.env.TELEGRAM_CHAT_ID;
-  if (tgToken && tgChatId) {
-    try {
-      const msg = `🧶 New Loopie Vibes Order #${order.orderId}\nItems: ${order.items
-        .map((i) => `${i.name} x${i.quantity}`)
-        .join(', ')}\nCustomer: ${order.customer.name} (${order.customer.city})\nTotal: ₹${
-        order.total
-      } (${order.paymentMethod})`;
-      await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: tgChatId, text: msg }),
-      });
-      results.telegram = { sent: true };
-    } catch (err) {
-      console.error('Telegram alert error:', err && err.message ? err.message : err);
-      results.telegram = { error: err.message };
-    }
+async function sendUltraMsg(phone, text) {
+  const instanceId = process.env.ULTRAMSG_INSTANCE_ID;
+  const token = process.env.ULTRAMSG_TOKEN;
+  const cleanPhone = String(phone || '').replace(/\D/g, '');
+  if (!instanceId || !token || !cleanPhone) {
+    return { skipped: true };
+  }
+  const url = `https://api.ultramsg.com/${encodeURIComponent(instanceId)}/messages/chat`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      token,
+      to: `+${cleanPhone}`,
+      body: text,
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(`UltraMsg (${res.status}): ${JSON.stringify(data)}`);
+  }
+  return { sent: true };
+}
+
+async function sendDualWhatsAppAlerts(order) {
+  const makerPhone = process.env.MAKER_WHATSAPP || '919909435837';
+  const deliveryPhone = process.env.DELIVERY_WHATSAPP || '918141953998';
+  const makerMsg = buildMakerMessage(order);
+  const deliveryMsg = buildDeliveryMessage(order);
+
+  const results = { maker: null, delivery: null };
+
+  // Prefer UltraMsg if configured, otherwise use CallMeBot per-recipient keys
+  const hasUltraMsg = Boolean(process.env.ULTRAMSG_INSTANCE_ID && process.env.ULTRAMSG_TOKEN);
+
+  try {
+    results.maker = hasUltraMsg
+      ? await sendUltraMsg(makerPhone, makerMsg)
+      : await sendCallMeBot(makerPhone, process.env.CALLMEBOT_MAKER_KEY, makerMsg);
+  } catch (err) {
+    console.error('Maker WhatsApp alert error:', err && err.message ? err.message : err);
+    results.maker = { error: err.message };
   }
 
-  // Optional CallMeBot WhatsApp Alert (Zero KYC)
-  const cmbPhone = process.env.CALLMEBOT_PHONE;
-  const cmbKey = process.env.CALLMEBOT_API_KEY;
-  if (cmbPhone && cmbKey) {
-    try {
-      const cleanPhone = String(cmbPhone).replace(/\D/g, '');
-      const text = encodeURIComponent(
-        `New Loopie Vibes Order ${order.orderId}: ${order.items
-          .map((i) => `${i.name} x${i.quantity}`)
-          .join(', ')}${order.customNote && order.customNote !== '-' ? ` | Note: ${order.customNote}` : ''}`
-      );
-      await fetch(
-        `https://api.callmebot.com/whatsapp.php?phone=${cleanPhone}&text=${text}&apikey=${encodeURIComponent(
-          cmbKey
-        )}`
-      );
-      results.callmebot = { sent: true };
-    } catch (err) {
-      console.error('CallMeBot alert error:', err && err.message ? err.message : err);
-      results.callmebot = { error: err.message };
-    }
+  try {
+    results.delivery = hasUltraMsg
+      ? await sendUltraMsg(deliveryPhone, deliveryMsg)
+      : await sendCallMeBot(deliveryPhone, process.env.CALLMEBOT_DELIVERY_KEY, deliveryMsg);
+  } catch (err) {
+    console.error('Delivery WhatsApp alert error:', err && err.message ? err.message : err);
+    results.delivery = { error: err.message };
   }
 
   return results;
 }
 
+async function sendOptionalTelegramAlert(order) {
+  const tgToken = process.env.TELEGRAM_BOT_TOKEN;
+  const tgChatId = process.env.TELEGRAM_CHAT_ID;
+  if (!tgToken || !tgChatId) return { skipped: true };
+
+  try {
+    const msg = `🧶 New Loopie Vibes Order #${order.orderId}\nItems: ${order.items
+      .map((i) => `${i.name} x${i.quantity}`)
+      .join(', ')}\nCustomer: ${order.customer.name} (${order.customer.city})\nTotal: ₹${
+      order.total
+    } (${order.paymentMethod})`;
+    await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: tgChatId, text: msg }),
+    });
+    return { sent: true };
+  } catch (err) {
+    console.error('Telegram alert error:', err && err.message ? err.message : err);
+    return { error: err.message };
+  }
+}
+
 async function notifyNewOrder(order) {
-  const [emails, alerts] = await Promise.all([
+  const [emails, whatsapp, telegram] = await Promise.all([
     sendSplitEmails(order),
-    sendOptionalPhoneAlerts(order),
+    sendDualWhatsAppAlerts(order),
+    sendOptionalTelegramAlert(order),
   ]);
-  return { emails, alerts };
+  return { emails, whatsapp, telegram };
 }
 
 module.exports = {
-  buildMakerEmailText,
-  buildDeliveryEmailText,
+  buildMakerEmailText: buildMakerMessage,
+  buildDeliveryEmailText: buildDeliveryMessage,
+  buildMakerMessage,
+  buildDeliveryMessage,
   notifyNewOrder,
 };
