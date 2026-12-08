@@ -27,6 +27,7 @@ app.get('/api/payment-config', (req, res) => {
   res.json({
     upiId: process.env.UPI_ID || '',
     upiName: process.env.UPI_NAME || 'Loopie Vibes',
+    web3formsKey: process.env.WEB3FORMS_ACCESS_KEY || '',
   });
 });
 

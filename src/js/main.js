@@ -808,6 +808,31 @@
 
         const zoneLabel = L.getDeliveryZoneLabel(deliveryZone);
         const itemLines = items.map((i) => `- ${i.name} x${i.quantity} (₹${i.price * i.quantity})`).join('\n');
+
+        // Send full order details via Web3Forms email
+        const web3Key = (await loadUpiConfig()).web3formsKey || '86f56580-978e-4ad4-b5ce-97baac7dddaa';
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: web3Key,
+            subject: `New Loopie Vibes Order ${data.orderId} - ${name}`,
+            from_name: 'Loopie Vibes Website',
+            order_id: data.orderId,
+            order_date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+            customer_name: name,
+            mobile_number: phone.slice(-10),
+            delivery_address: `${address}, ${city} - ${pincode}`,
+            delivery_zone: zoneLabel,
+            ordered_items: itemLines,
+            custom_note: customNote || '-',
+            payment_status: data.paymentStatus || 'PAID (UPI)',
+            utr_number: data.utrNumber || utrNumber,
+            subtotal: `₹${data.subtotal}`,
+            courier_charges: `₹${data.shipping}`,
+            total_amount: `₹${data.total}`,
+          }),
+        }).catch((emailErr) => console.error('Web3Forms email error:', emailErr));
         const waMsg = encodeURIComponent(
           `Hello Loopie Vibes! I completed UPI payment for Order ${data.orderId}.\nPayment: ${
             data.paymentStatus || 'PAID (UPI)'
