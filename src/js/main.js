@@ -978,6 +978,34 @@
         const itemLines = items.map((i) => `- ${i.name} x${i.quantity} (₹${i.price * i.quantity})`).join('\n');
         const orderDateText = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
+        // Build public origin for Gmail-compatible product photos & payment screenshot URL
+        const isLocalOrigin =
+          window.location.protocol === 'file:' ||
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1';
+        const publicSiteOrigin = isLocalOrigin ? 'https://loopie-vibes.vercel.app' : window.location.origin;
+
+        const orderedItemsHtml = items
+          .map((i) => {
+            const rawImg = String(i.image || '').replace(/^\.\//, '');
+            const absImgUrl = rawImg.startsWith('http') ? rawImg : `${publicSiteOrigin}/${rawImg}`;
+            return `<tr>
+              <td style="padding:10px 8px;border-bottom:1px solid #f0e4db;width:64px;vertical-align:middle;">
+                <img src="${L.escapeHtml(absImgUrl)}" alt="${L.escapeHtml(i.name)}" width="54" height="54" style="display:block;width:54px;height:54px;object-fit:cover;border-radius:10px;border:1px solid #ebdcce;" />
+              </td>
+              <td style="padding:10px 8px;border-bottom:1px solid #f0e4db;vertical-align:middle;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:13px;color:#321b16;">
+                <strong style="display:block;margin-bottom:2px;">${L.escapeHtml(i.name)}</strong>
+                <span style="font-size:12px;color:#8a6860;">Qty: ${Number(i.quantity)} &times; ₹${Number(i.price)}</span>
+              </td>
+              <td style="padding:10px 8px;border-bottom:1px solid #f0e4db;vertical-align:middle;text-align:right;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:13px;font-weight:700;color:#b96c78;white-space:nowrap;">
+                ₹${Number(i.price) * Number(i.quantity)}
+              </td>
+            </tr>`;
+          })
+          .join('');
+
+        const paymentScreenshotUrl = `${publicSiteOrigin}/api/payment-proof/${encodeURIComponent(data.orderId)}`;
+
         // Send ALL full order details to delivery/management friend via EmailJS
         const config = await loadUpiConfig();
         const emailjsServiceId = config.emailjsServiceId || 'service_5xopxzb';
@@ -1003,6 +1031,9 @@
                 delivery_address: `${address}, ${city} - ${pincode}`,
                 delivery_zone: zoneLabel,
                 ordered_items: itemLines,
+                ordered_items_html: orderedItemsHtml,
+                payment_screenshot_url: paymentScreenshotUrl,
+                payment_proof_link: paymentScreenshotUrl,
                 custom_note: customNote || '-',
                 payment_status: data.paymentStatus || 'PAID (UPI)',
                 utr_number: 'Screenshot Uploaded',

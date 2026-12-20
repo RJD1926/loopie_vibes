@@ -60,6 +60,30 @@ app.post('/api/create-order', async (req, res) => {
   }
 });
 
+app.get('/api/payment-proof/:orderId', async (req, res) => {
+  try {
+    const orderId = String(req.params.orderId || '').trim().toUpperCase();
+    if (!orderId) return res.status(400).send('Order ID required.');
+
+    const orders = await readOrders();
+    const order = orders.find((o) => String(o.orderId || '').toUpperCase() === orderId);
+    const dataUrl = order && typeof order.paymentScreenshot === 'string' ? order.paymentScreenshot : '';
+    const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+    if (!match) {
+      return res.status(404).send('Payment screenshot not found.');
+    }
+
+    const mimeType = match[1];
+    const imageBuffer = Buffer.from(match[2], 'base64');
+    res.setHeader('Content-Type', mimeType);
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.send(imageBuffer);
+  } catch (err) {
+    console.error('Payment proof fetch error:', err);
+    res.status(500).send('Unable to load payment screenshot.');
+  }
+});
+
 app.get('/api/list-orders', async (req, res) => {
   const role = req.query.role === 'maker' ? 'maker' : req.query.role === 'delivery' ? 'delivery' : null;
   const passcode = req.query.passcode || req.headers['x-portal-passcode'];

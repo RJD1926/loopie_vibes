@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Order Notification - Loopie Vibes</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f8f1eb;font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;color:#321b16;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f8f1eb;padding:24px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:580px;background-color:#fdfbf9;border-radius:18px;overflow:hidden;border:1px solid #ebdcce;">
+
+          <!-- Header Banner -->
+          <tr>
+            <td align="center" style="background-color:#9a4f5b;padding:28px 20px;color:#ffffff;">
+              <p style="margin:0 0 6px;font-size:11px;letter-spacing:2.4px;text-transform:uppercase;opacity:0.9;">
+                Handmade Crochet Studio
+              </p>
+              <h1 style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:32px;font-weight:700;letter-spacing:0.5px;">
+                loopie.vibes
+              </h1>
+              <p style="margin:8px 0 0;font-size:14px;opacity:0.95;">
+                New Order Received
+              </p>
+            </td>
+          </tr>
+
+          <!-- Order ID & Date Bar -->
+          <tr>
+            <td style="background-color:#f3e7dd;padding:12px 24px;border-bottom:1px solid #ebdcce;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td style="font-size:13px;font-weight:700;color:#321b16;">
+                    Order ID: <span style="color:#b96c78;">#{{order_id}}</span>
+                  </td>
+                  <td align="right" style="font-size:12px;color:#5e3e36;">
+                    {{order_date}}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Main Body -->
+          <tr>
+            <td style="padding:22px 24px;">
+
+              <!-- Payment Status Pill -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;margin-bottom:22px;">
+                <tr>
+                  <td style="padding:12px 16px;font-size:13px;color:#065f46;">
+                    <strong>Payment Status:</strong> {{payment_status}}
+                  </td>
+                  <td align="right" style="padding:12px 16px;font-size:13px;color:#065f46;">
+                    <strong>Proof:</strong> {{utr_number}}
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Customer & Delivery Details -->
+              <h2 style="margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #ebdcce;font-family:Georgia,'Times New Roman',serif;font-size:18px;color:#321b16;">
+                Customer &amp; Delivery Details
+              </h2>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:22px;font-size:13px;line-height:1.5;">
+                <tr>
+                  <td style="padding:5px 0;color:#8a6860;width:135px;vertical-align:top;">Customer Name</td>
+                  <td style="padding:5px 0;color:#321b16;font-weight:600;">{{customer_name}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:5px 0;color:#8a6860;vertical-align:top;">Mobile Number</td>
+                  <td style="padding:5px 0;color:#321b16;">
+                    <a href="tel:{{mobile_number}}" style="color:#1d4ed8;text-decoration:underline;font-weight:600;">{{mobile_number}}</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:5px 0;color:#8a6860;vertical-align:top;">Delivery Address</td>
+                  <td style="padding:5px 0;color:#321b16;">{{delivery_address}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:5px 0;color:#8a6860;vertical-align:top;">Delivery Zone</td>
+                  <td style="padding:5px 0;color:#321b16;">{{delivery_zone}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:5px 0;color:#8a6860;vertical-align:top;">Custom Note</td>
+                  <td style="padding:5px 0;color:#b96c78;font-weight:600;">{{custom_note}}</td>
+                </tr>
+              </table>
+
+              <!-- Ordered Items WITH Product Photos -->
+              <h2 style="margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #ebdcce;font-family:Georgia,'Times New Roman',serif;font-size:18px;color:#321b16;">
+                Ordered Items
+              </h2>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#ffffff;border:1px solid #ebdcce;border-radius:12px;margin-bottom:16px;overflow:hidden;">
+                {{{ordered_items_html}}}
+              </table>
+
+              <!-- Price Summary Box -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#ffffff;border:1px solid #ebdcce;border-radius:12px;margin-bottom:22px;">
+                <tr>
+                  <td style="padding:14px 16px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="font-size:13px;">
+                      <tr>
+                        <td style="padding:4px 0;color:#8a6860;">Subtotal</td>
+                        <td align="right" style="padding:4px 0;color:#321b16;font-weight:600;">{{subtotal}}</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:4px 0;color:#8a6860;">Courier Charges</td>
+                        <td align="right" style="padding:4px 0;color:#321b16;font-weight:600;">{{courier_charges}}</td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" style="padding:8px 0 4px;">
+                          <div style="border-top:1px dashed #d9c5b4;"></div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding:4px 0;font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:700;color:#321b16;">
+                          Total Amount
+                        </td>
+                        <td align="right" style="padding:4px 0;font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:700;color:#b96c78;">
+                          {{total_amount}}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Payment Screenshot Proof Section -->
+              <h2 style="margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #ebdcce;font-family:Georgia,'Times New Roman',serif;font-size:18px;color:#321b16;">
+                Payment Screenshot Proof
+              </h2>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#ffffff;border:1px solid #ebdcce;border-radius:12px;text-align:center;">
+                <tr>
+                  <td style="padding:16px;">
+                    <a href="{{payment_screenshot_url}}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;">
+                      <img
+                        src="{{payment_screenshot_url}}"
+                        alt="Payment Screenshot for Order #{{order_id}}"
+                        width="280"
+                        style="display:block;max-width:100%;width:280px;height:auto;border-radius:10px;border:1px solid #ebdcce;margin:0 auto 12px;"
+                      />
+                    </a>
+                    <div>
+                      <a
+                        href="{{payment_screenshot_url}}"
+                        target="_blank"
+                        rel="noopener"
+                        style="display:inline-block;background-color:#b96c78;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;padding:10px 20px;border-radius:999px;"
+                      >
+                        Open Full Payment Screenshot
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td align="center" style="background-color:#f3e7dd;padding:16px 20px;border-top:1px solid #ebdcce;font-size:11px;color:#8a6860;line-height:1.6;">
+              Courier Policy: Surat City ₹50 | Outside Surat / All Over India ₹109 (remote/village areas may vary).<br />
+              <strong style="color:#5e3e36;">Loopie Vibes &bull; Little Loops, Endless Love</strong>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
