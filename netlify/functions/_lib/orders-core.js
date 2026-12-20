@@ -30,14 +30,16 @@ const CATALOG = {
   17: { name: 'Moon & Star Keychain', price: 199 },
 };
 
-const LOCAL_DATA_DIR = path.join(process.cwd(), 'orders_data');
+const LOCAL_DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'loopie_vibes_orders')
+  : path.join(process.cwd(), 'orders_data');
 const LOCAL_JSON_PATH = path.join(LOCAL_DATA_DIR, 'orders.json');
 const LOCAL_REVIEWS_PATH = path.join(LOCAL_DATA_DIR, 'reviews.json');
 const LOCAL_MAKER_XLSX = path.join(LOCAL_DATA_DIR, 'maker_orders.xlsx');
 const LOCAL_DELIVERY_XLSX = path.join(LOCAL_DATA_DIR, 'delivery_admin_orders.xlsx');
 
 function isNetlifyEnv() {
-  return Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
+  return Boolean((process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME) && !process.env.VERCEL);
 }
 
 async function getBlobStore(event) {

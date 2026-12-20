@@ -104,14 +104,18 @@ app.post('/api/reviews', async (req, res) => {
   }
 });
 
-ensureLocalExcelFiles()
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log(`Loopie Vibes running at http://localhost:${PORT}`);
-      console.log('Auto Excel files ready in ./orders_data/');
+if (require.main === module) {
+  ensureLocalExcelFiles()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`Loopie Vibes running at http://localhost:${PORT}`);
+        console.log('Auto Excel files ready in ./orders_data/');
+      });
+    })
+    .catch((err) => {
+      console.error('Startup error:', err);
+      process.exit(1);
     });
-  })
-  .catch((err) => {
-    console.error('Startup error:', err);
-    process.exit(1);
-  });
+}
+
+module.exports = app;
