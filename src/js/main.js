@@ -667,25 +667,25 @@
     const UPI_METHODS = {
       gpay: {
         label: 'GPay',
-        holder: 'Harshil Pawar',
+        holder: 'Growvora Marketing Agency',
         upiId: 'harshilpawar092@oksbi',
         qr: './src/assets/images/upi-gpay.jpg',
       },
       phonepe: {
         label: 'PhonePe',
-        holder: 'Pawar Harshil Hitesh',
+        holder: 'Growvora Marketing Agency',
         upiId: '',
         qr: './src/assets/images/upi-phonepe.jpg',
       },
       paytm: {
         label: 'Paytm',
-        holder: 'Pawar Harshil Hitesh',
+        holder: 'Growvora Marketing Agency',
         upiId: '8141953998@ptyes',
         qr: './src/assets/images/upi-paytm.jpg',
       },
       fam: {
         label: 'FamPay',
-        holder: 'Harshil Pawar',
+        holder: 'Growvora Marketing Agency',
         upiId: '8141953998@fam',
         qr: './src/assets/images/upi-fam.jpg',
       },
@@ -760,7 +760,7 @@
           return cachedUpiConfig;
         }
       } catch {}
-      return { upiId: '', upiName: 'Loopie Vibes' };
+      return { upiId: '', upiName: 'Growvora Marketing Agency' };
     }
 
     // Step 1: Validate customer details -> proceed to Payment Step (do NOT book yet)

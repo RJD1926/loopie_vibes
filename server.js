@@ -26,7 +26,7 @@ app.use(express.static(path.join(__dirname)));
 app.get('/api/payment-config', (req, res) => {
   res.json({
     upiId: process.env.UPI_ID || '',
-    upiName: process.env.UPI_NAME || 'Loopie Vibes',
+    upiName: process.env.UPI_NAME || 'Growvora Marketing Agency',
     emailjsServiceId: process.env.EMAILJS_SERVICE_ID || 'service_5xopxzb',
     emailjsTemplateId: process.env.EMAILJS_TEMPLATE_ID || 'template_cjhe5hq',
     emailjsPublicKey: process.env.EMAILJS_PUBLIC_KEY || '',
