@@ -981,8 +981,8 @@
         // Send ALL full order details to delivery/management friend via EmailJS
         const config = await loadUpiConfig();
         const emailjsServiceId = config.emailjsServiceId || 'service_5xopxzb';
-        const emailjsTemplateId = config.emailjsTemplateId || 'template_cjhe5hq';
-        const emailjsPublicKey = config.emailjsPublicKey || '';
+        const emailjsTemplateId = config.emailjsTemplateId || 'template_srjtgfb';
+        const emailjsPublicKey = config.emailjsPublicKey || 'Wd7QirkW855VcS2-h';
 
         if (window.emailjs && emailjsPublicKey) {
           try {
@@ -991,6 +991,11 @@
               emailjsTemplateId,
               {
                 to_email: 'novamanagement819@gmail.com',
+                email: 'novamanagement819@gmail.com',
+                to: 'novamanagement819@gmail.com',
+                recipient: 'novamanagement819@gmail.com',
+                user_email: 'novamanagement819@gmail.com',
+                reply_to: 'novamanagement819@gmail.com',
                 order_id: data.orderId,
                 order_date: orderDateText,
                 customer_name: name,
