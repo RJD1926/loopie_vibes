@@ -949,7 +949,7 @@
         <div class="space-y-3">
           <div>
             <label for="booking-utr" class="block text-xs font-semibold text-brandBrown mb-1">UPI Transaction / UTR Number (12 digits) *</label>
-            <input id="booking-utr" type="text" inputmode="numeric" placeholder="e.g., 412345678901" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty" />
+            <input id="booking-utr" type="text" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" placeholder="e.g., 412345678901" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-brandBrown focus:outline-none focus:ring-2 focus:ring-rose-dusty" />
           </div>
 
           <label class="flex items-start gap-2.5 text-xs text-brandBrown-light cursor-pointer">
@@ -971,7 +971,8 @@
           <button
             id="btn-complete-booking"
             type="button"
-            class="flex-1 py-3 bg-rose-dusty hover:bg-rose-dark text-white rounded-full text-xs sm:text-sm font-semibold shadow-md hover:shadow-lg transition-all disabled:opacity-60"
+            disabled
+            class="flex-1 py-3 bg-rose-dusty hover:bg-rose-dark text-white rounded-full text-xs sm:text-sm font-semibold shadow-md hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Verify Payment &amp; Book Order
           </button>

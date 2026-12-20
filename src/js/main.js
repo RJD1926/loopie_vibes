@@ -748,12 +748,26 @@
       if (payStep) payStep.classList.remove('hidden');
     });
 
+    const utrInputEl = document.getElementById('booking-utr');
+    const paidCheckEl = document.getElementById('booking-paid-check');
+    const syncCompleteButtonState = () => {
+      if (!completeBtn) return;
+      const utrVal = (utrInputEl?.value || '').replace(/\D/g, '');
+      if (utrInputEl && utrInputEl.value !== utrVal) {
+        utrInputEl.value = utrVal;
+      }
+      const isReady = /^\d{12}$/.test(utrVal) && Boolean(paidCheckEl?.checked);
+      completeBtn.disabled = !isReady;
+    };
+    utrInputEl?.addEventListener('input', syncCompleteButtonState);
+    paidCheckEl?.addEventListener('change', syncCompleteButtonState);
+
     backBtn?.addEventListener('click', () => {
       if (payStep) payStep.classList.add('hidden');
       form.classList.remove('hidden');
     });
 
-    // Step 2: Verify UTR & Paid checkbox -> ONLY THEN book order
+    // Step 2: Verify strict 12-digit UTR & Paid checkbox -> ONLY THEN book order
     completeBtn?.addEventListener('click', async () => {
       if (!pendingOrderDetails) return;
       const utrInput = document.getElementById('booking-utr');
@@ -768,9 +782,9 @@
         payErrorEl.classList.remove('hidden');
       };
 
-      const utrNumber = (utrInput?.value || '').trim().replace(/\s+/g, '');
-      if (!/^[A-Za-z0-9]{10,22}$/.test(utrNumber)) {
-        return showPayError('Please enter a valid 12-digit UPI UTR / Transaction ID after paying.');
+      const utrNumber = (utrInput?.value || '').trim().replace(/\D/g, '');
+      if (!/^\d{12}$/.test(utrNumber)) {
+        return showPayError('Please enter a valid 12-digit numeric UPI UTR / Transaction ID after paying.');
       }
       if (!paidCheck?.checked) {
         return showPayError('Please confirm that you have completed the UPI payment.');
@@ -816,8 +830,8 @@
         const emailjsPublicKey = config.emailjsPublicKey || '';
 
         if (window.emailjs && emailjsPublicKey) {
-          window.emailjs
-            .send(
+          try {
+            await window.emailjs.send(
               emailjsServiceId,
               emailjsTemplateId,
               {
@@ -837,8 +851,12 @@
                 total_amount: `₹${data.total}`,
               },
               { publicKey: emailjsPublicKey }
-            )
-            .catch((emailErr) => console.error('EmailJS error:', emailErr));
+            );
+          } catch (emailErr) {
+            console.error('EmailJS send failed:', emailErr);
+          }
+        } else {
+          console.warn('EmailJS skipped: EMAILJS_PUBLIC_KEY is not configured in environment variables.');
         }
 
         if (orderIdEl) orderIdEl.textContent = data.orderId;
@@ -880,6 +898,7 @@
         form.reset();
         if (utrInput) utrInput.value = '';
         if (paidCheck) paidCheck.checked = false;
+        syncCompleteButtonState();
         pendingOrderDetails = null;
         if (payStep) payStep.classList.add('hidden');
         if (successEl) successEl.classList.remove('hidden');
@@ -890,7 +909,7 @@
             : err.message || 'Server error. Please try again.';
         showPayError(msg);
       } finally {
-        completeBtn.disabled = false;
+        syncCompleteButtonState();
         completeBtn.textContent = 'Verify Payment & Book Order';
       }
     });

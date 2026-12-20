@@ -109,8 +109,8 @@ function validateAndBuildOrder(payload, existingOrders) {
   if (address.length < 5) return { error: 'Please enter your complete delivery address.' };
   if (city.length < 2) return { error: 'Please enter your city.' };
   if (!/^\d{5,6}$/.test(pincode)) return { error: 'Please enter a valid 5 or 6-digit pincode.' };
-  if (!paymentCompleted || !/^[A-Za-z0-9]{10,22}$/.test(utrNumber)) {
-    return { error: 'Please complete UPI payment and enter a valid 12-digit UTR / Transaction ID.' };
+  if (!paymentCompleted || !/^\d{12}$/.test(utrNumber)) {
+    return { error: 'Please complete UPI payment and enter a valid 12-digit numeric UTR / Transaction ID.' };
   }
 
   if (!Array.isArray(payload.items) || payload.items.length === 0) {
