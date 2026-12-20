@@ -51,7 +51,6 @@ exports.handler = async (event) => {
         success: true,
         orderId: order.orderId,
         paymentStatus: order.paymentStatus,
-        utrNumber: order.utrNumber,
         subtotal: order.subtotal,
         shipping: order.shipping,
         total: order.total,

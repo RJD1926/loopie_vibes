@@ -661,6 +661,8 @@
     let pendingOrderDetails = null;
     let cachedUpiConfig = null;
     let activeUpiTab = 'gpay';
+    let uploadedPaymentScreenshot = '';
+    let uploadedPaymentScreenshotName = '';
 
     const UPI_METHODS = {
       gpay: {
@@ -814,10 +816,106 @@
     });
 
     const paidCheckEl = document.getElementById('booking-paid-check');
+    const screenshotInputEl = document.getElementById('booking-payment-screenshot');
+    const screenshotPreviewWrap = document.getElementById('screenshot-preview-wrap');
+    const screenshotPreviewImg = document.getElementById('screenshot-preview-img');
+    const screenshotFileNameEl = document.getElementById('screenshot-file-name');
+    const removeScreenshotBtn = document.getElementById('btn-remove-screenshot');
+
     const syncCompleteButtonState = () => {
       if (!completeBtn) return;
-      completeBtn.disabled = !Boolean(paidCheckEl?.checked);
+      completeBtn.disabled = !(Boolean(paidCheckEl?.checked) && Boolean(uploadedPaymentScreenshot));
     };
+
+    function resetScreenshotState() {
+      uploadedPaymentScreenshot = '';
+      uploadedPaymentScreenshotName = '';
+      if (screenshotInputEl) screenshotInputEl.value = '';
+      if (screenshotPreviewWrap) screenshotPreviewWrap.classList.add('hidden');
+      if (screenshotPreviewImg) screenshotPreviewImg.src = '';
+      if (screenshotFileNameEl) screenshotFileNameEl.textContent = '';
+      syncCompleteButtonState();
+    }
+
+    function compressImageToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read the selected image file.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image file. Please upload a valid screenshot.'));
+          img.onload = () => {
+            const maxDim = 900;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return reject(new Error('Browser could not process the image.'));
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
+          };
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    screenshotInputEl?.addEventListener('change', async (e) => {
+      const payErrorEl = document.getElementById('payment-error');
+      const file = e.target.files?.[0];
+      if (!file) {
+        resetScreenshotState();
+        return;
+      }
+      if (!file.type || !file.type.startsWith('image/')) {
+        resetScreenshotState();
+        if (payErrorEl) {
+          payErrorEl.textContent = 'Please upload a valid image screenshot (JPG, PNG, or WebP).';
+          payErrorEl.classList.remove('hidden');
+        }
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        resetScreenshotState();
+        if (payErrorEl) {
+          payErrorEl.textContent = 'Screenshot is too large (max 10MB). Please select a smaller image.';
+          payErrorEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (payErrorEl) payErrorEl.classList.add('hidden');
+      try {
+        const compressed = await compressImageToDataUrl(file);
+        uploadedPaymentScreenshot = compressed;
+        uploadedPaymentScreenshotName = file.name || 'payment-screenshot.jpg';
+        if (screenshotPreviewImg) screenshotPreviewImg.src = compressed;
+        if (screenshotFileNameEl) screenshotFileNameEl.textContent = uploadedPaymentScreenshotName;
+        if (screenshotPreviewWrap) screenshotPreviewWrap.classList.remove('hidden');
+        syncCompleteButtonState();
+      } catch (imgErr) {
+        resetScreenshotState();
+        if (payErrorEl) {
+          payErrorEl.textContent = imgErr.message || 'Could not process payment screenshot.';
+          payErrorEl.classList.remove('hidden');
+        }
+      }
+    });
+
+    removeScreenshotBtn?.addEventListener('click', () => {
+      resetScreenshotState();
+    });
+
     paidCheckEl?.addEventListener('change', syncCompleteButtonState);
 
     backBtn?.addEventListener('click', () => {
@@ -825,7 +923,7 @@
       form.classList.remove('hidden');
     });
 
-    // Step 2: Confirm Paid checkbox -> ONLY THEN book order
+    // Step 2: Confirm Paid checkbox + Uploaded Payment Screenshot -> ONLY THEN book order & generate bill
     completeBtn?.addEventListener('click', async () => {
       if (!pendingOrderDetails) return;
       const paidCheck = document.getElementById('booking-paid-check');
@@ -839,6 +937,9 @@
         payErrorEl.classList.remove('hidden');
       };
 
+      if (!uploadedPaymentScreenshot) {
+        return showPayError('Please upload your payment screenshot before proceeding. Bill cannot be generated without payment proof.');
+      }
       if (!paidCheck?.checked) {
         return showPayError('Please confirm that you have completed the UPI payment.');
       }
@@ -862,6 +963,8 @@
             deliveryZone,
             customNote,
             paymentCompleted: true,
+            paymentScreenshot: uploadedPaymentScreenshot,
+            paymentScreenshotName: uploadedPaymentScreenshotName,
             items: items.map((i) => ({ id: i.id, quantity: i.quantity })),
           }),
         });
@@ -897,7 +1000,7 @@
                 ordered_items: itemLines,
                 custom_note: customNote || '-',
                 payment_status: data.paymentStatus || 'PAID (UPI)',
-                utr_number: '-',
+                utr_number: 'Screenshot Uploaded',
                 subtotal: `₹${data.subtotal}`,
                 courier_charges: `₹${data.shipping}`,
                 total_amount: `₹${data.total}`,
@@ -922,6 +1025,12 @@
         setEl('receipt-phone', phone.slice(-10));
         setEl('receipt-address', `${address}, ${city} - ${pincode}`);
         setEl('receipt-payment-status', data.paymentStatus || 'PAID (UPI)');
+        const receiptScreenshotRow = document.getElementById('receipt-screenshot-row');
+        const receiptScreenshotImg = document.getElementById('receipt-screenshot-img');
+        if (receiptScreenshotRow && receiptScreenshotImg && uploadedPaymentScreenshot) {
+          receiptScreenshotImg.src = uploadedPaymentScreenshot;
+          receiptScreenshotRow.classList.remove('hidden');
+        }
         const noteRow = document.getElementById('receipt-note-row');
         if (noteRow) {
           noteRow.classList.toggle('hidden', !customNote);
@@ -948,7 +1057,7 @@
         L.clearCart();
         form.reset();
         if (paidCheck) paidCheck.checked = false;
-        syncCompleteButtonState();
+        resetScreenshotState();
         pendingOrderDetails = null;
         if (payStep) payStep.classList.add('hidden');
         if (successEl) successEl.classList.remove('hidden');

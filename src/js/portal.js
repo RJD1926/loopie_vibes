@@ -104,8 +104,13 @@
                 <td class="py-3.5 px-4 text-xs text-brandBrown">${itemsHtml}</td>
                 <td class="py-3.5 px-4 text-xs text-brandBrown-light">${escapeHtml(o.customNote || '-')}</td>
                 <td class="py-3.5 px-4 font-bold text-brandBrown whitespace-nowrap">₹${Number(o.total)}</td>
-                <td class="py-3.5 px-4 text-xs whitespace-nowrap">
+                <td class="py-3.5 px-4 text-xs whitespace-nowrap space-y-1">
                   <span class="inline-block px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-800">${escapeHtml(o.paymentStatus || 'PAID (UPI)')}</span>
+                  ${
+                    typeof o.paymentScreenshot === 'string' && o.paymentScreenshot.startsWith('data:image/')
+                      ? `<div><img src="${o.paymentScreenshot}" alt="Payment screenshot for ${escapeHtml(o.orderId)}" class="w-14 h-14 object-cover rounded-lg border border-cream-300 mt-1 cursor-pointer" data-proof-preview="${escapeHtml(o.orderId)}" title="Payment Screenshot Uploaded" /></div>`
+                      : ''
+                  }
                 </td>
               </tr>
             `;

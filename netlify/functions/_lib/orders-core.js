@@ -100,6 +100,9 @@ function validateAndBuildOrder(payload, existingOrders) {
   const pincode = sanitizeText(payload.pincode, 12);
   const customNote = sanitizeText(payload.customNote, 250);
   const paymentCompleted = payload.paymentCompleted === true;
+  const paymentScreenshot =
+    typeof payload.paymentScreenshot === 'string' ? payload.paymentScreenshot.trim() : '';
+  const paymentScreenshotName = sanitizeText(payload.paymentScreenshotName, 120) || 'payment-screenshot.jpg';
 
   if (customerName.length < 2) return { error: 'Please enter your full name.' };
   if (phoneDigits.length < 10 || phoneDigits.length > 12) {
@@ -110,6 +113,14 @@ function validateAndBuildOrder(payload, existingOrders) {
   if (!/^\d{5,6}$/.test(pincode)) return { error: 'Please enter a valid 5 or 6-digit pincode.' };
   if (!paymentCompleted) {
     return { error: 'Please complete UPI payment before booking your order.' };
+  }
+  if (
+    !paymentScreenshot ||
+    !paymentScreenshot.startsWith('data:image/') ||
+    paymentScreenshot.length < 100 ||
+    paymentScreenshot.length > 1500000
+  ) {
+    return { error: 'Please upload a valid payment screenshot before booking your order.' };
   }
 
   if (!Array.isArray(payload.items) || payload.items.length === 0) {
@@ -161,6 +172,8 @@ function validateAndBuildOrder(payload, existingOrders) {
       total,
       paymentMethod: 'Online UPI',
       paymentStatus: 'PAID (UPI)',
+      paymentScreenshot,
+      paymentScreenshotName,
       makingStatus: 'Pending',
       deliveryStatus: 'New',
     },
@@ -226,7 +239,7 @@ async function buildWorkbookBuffer(orders, role) {
       { header: 'Courier (₹)', key: 'shipping', width: 13 },
       { header: 'Total (₹)', key: 'total', width: 13 },
       { header: 'Payment Status', key: 'paymentStatus', width: 16 },
-      { header: 'UTR / Ref No.', key: 'utrNumber', width: 22 },
+      { header: 'Payment Proof', key: 'paymentProof', width: 22 },
       { header: 'Delivery Status', key: 'status', width: 16 },
     ];
 
@@ -252,7 +265,7 @@ async function buildWorkbookBuffer(orders, role) {
         shipping: Number(order.shipping.toFixed(2)),
         total: Number(order.total.toFixed(2)),
         paymentStatus: order.paymentStatus || 'PAID (UPI)',
-        utrNumber: order.utrNumber || '-',
+        paymentProof: order.paymentScreenshot ? 'Screenshot Uploaded' : '-',
         status: order.deliveryStatus || 'New',
       });
     });
