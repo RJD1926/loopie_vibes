@@ -761,7 +761,6 @@
       const payErrorEl = document.getElementById('payment-error');
       const successEl = document.getElementById('booking-success');
       const orderIdEl = document.getElementById('booking-order-id');
-      const waBtn = document.getElementById('btn-whatsapp-confirm');
 
       const showPayError = (msg) => {
         if (!payErrorEl) return;
@@ -808,47 +807,47 @@
 
         const zoneLabel = L.getDeliveryZoneLabel(deliveryZone);
         const itemLines = items.map((i) => `- ${i.name} x${i.quantity} (₹${i.price * i.quantity})`).join('\n');
+        const orderDateText = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
-        // Send full order details via Web3Forms email
-        const web3Key = (await loadUpiConfig()).web3formsKey || '86f56580-978e-4ad4-b5ce-97baac7dddaa';
-        fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            access_key: web3Key,
-            subject: `New Loopie Vibes Order ${data.orderId} - ${name}`,
-            from_name: 'Loopie Vibes Website',
-            order_id: data.orderId,
-            order_date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
-            customer_name: name,
-            mobile_number: phone.slice(-10),
-            delivery_address: `${address}, ${city} - ${pincode}`,
-            delivery_zone: zoneLabel,
-            ordered_items: itemLines,
-            custom_note: customNote || '-',
-            payment_status: data.paymentStatus || 'PAID (UPI)',
-            utr_number: data.utrNumber || utrNumber,
-            subtotal: `₹${data.subtotal}`,
-            courier_charges: `₹${data.shipping}`,
-            total_amount: `₹${data.total}`,
-          }),
-        }).catch((emailErr) => console.error('Web3Forms email error:', emailErr));
-        const waMsg = encodeURIComponent(
-          `Hello Loopie Vibes! I just booked Order ${data.orderId}\n\nItems:\n${itemLines}`
-        );
-        const waUrl = `https://wa.me/919909435837?text=${waMsg}`;
+        // Send ALL full order details to delivery/management friend via EmailJS
+        const config = await loadUpiConfig();
+        const emailjsServiceId = config.emailjsServiceId || 'service_5xopxzb';
+        const emailjsTemplateId = config.emailjsTemplateId || 'template_cjhe5hq';
+        const emailjsPublicKey = config.emailjsPublicKey || '';
+
+        if (window.emailjs && emailjsPublicKey) {
+          window.emailjs
+            .send(
+              emailjsServiceId,
+              emailjsTemplateId,
+              {
+                to_email: 'novamanagement819@gmail.com',
+                order_id: data.orderId,
+                order_date: orderDateText,
+                customer_name: name,
+                mobile_number: phone.slice(-10),
+                delivery_address: `${address}, ${city} - ${pincode}`,
+                delivery_zone: zoneLabel,
+                ordered_items: itemLines,
+                custom_note: customNote || '-',
+                payment_status: data.paymentStatus || 'PAID (UPI)',
+                utr_number: data.utrNumber || utrNumber,
+                subtotal: `₹${data.subtotal}`,
+                courier_charges: `₹${data.shipping}`,
+                total_amount: `₹${data.total}`,
+              },
+              { publicKey: emailjsPublicKey }
+            )
+            .catch((emailErr) => console.error('EmailJS error:', emailErr));
+        }
 
         if (orderIdEl) orderIdEl.textContent = data.orderId;
-        if (waBtn) waBtn.href = waUrl;
-
-        // Automatically open WhatsApp with order items on every buy
-        window.open(waUrl, '_blank', 'noopener');
 
         const setEl = (id, val) => {
           const el = document.getElementById(id);
           if (el) el.textContent = val;
         };
-        setEl('receipt-date', new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }));
+        setEl('receipt-date', orderDateText);
         setEl('receipt-customer', name);
         setEl('receipt-phone', phone.slice(-10));
         setEl('receipt-address', `${address}, ${city} - ${pincode}`);

@@ -9,7 +9,9 @@ exports.handler = async () => {
     body: JSON.stringify({
       upiId: process.env.UPI_ID || '',
       upiName: process.env.UPI_NAME || 'Loopie Vibes',
-      web3formsKey: process.env.WEB3FORMS_ACCESS_KEY || '',
+      emailjsServiceId: process.env.EMAILJS_SERVICE_ID || 'service_5xopxzb',
+      emailjsTemplateId: process.env.EMAILJS_TEMPLATE_ID || 'template_cjhe5hq',
+      emailjsPublicKey: process.env.EMAILJS_PUBLIC_KEY || '',
     }),
   };
 };
