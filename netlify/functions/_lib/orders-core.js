@@ -100,7 +100,6 @@ function validateAndBuildOrder(payload, existingOrders) {
   const pincode = sanitizeText(payload.pincode, 12);
   const customNote = sanitizeText(payload.customNote, 250);
   const paymentCompleted = payload.paymentCompleted === true;
-  const utrNumber = sanitizeText(payload.utrNumber, 30).replace(/\s+/g, '');
 
   if (customerName.length < 2) return { error: 'Please enter your full name.' };
   if (phoneDigits.length < 10 || phoneDigits.length > 12) {
@@ -109,8 +108,8 @@ function validateAndBuildOrder(payload, existingOrders) {
   if (address.length < 5) return { error: 'Please enter your complete delivery address.' };
   if (city.length < 2) return { error: 'Please enter your city.' };
   if (!/^\d{5,6}$/.test(pincode)) return { error: 'Please enter a valid 5 or 6-digit pincode.' };
-  if (!paymentCompleted || !/^\d{12}$/.test(utrNumber)) {
-    return { error: 'Please complete UPI payment and enter a valid 12-digit numeric UTR / Transaction ID.' };
+  if (!paymentCompleted) {
+    return { error: 'Please complete UPI payment before booking your order.' };
   }
 
   if (!Array.isArray(payload.items) || payload.items.length === 0) {
@@ -162,7 +161,6 @@ function validateAndBuildOrder(payload, existingOrders) {
       total,
       paymentMethod: 'Online UPI',
       paymentStatus: 'PAID (UPI)',
-      utrNumber,
       makingStatus: 'Pending',
       deliveryStatus: 'New',
     },

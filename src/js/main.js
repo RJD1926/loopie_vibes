@@ -564,11 +564,6 @@
       L.setDeliveryZone(e.target.value);
     });
 
-    document.getElementById('booking-zone')?.addEventListener('change', (e) => {
-      L.setDeliveryZone(e.target.value);
-      updateBookingSummary();
-    });
-
     document.getElementById('cart-backdrop')?.addEventListener('click', L.closeCartDrawer);
     document.getElementById('btn-checkout')?.addEventListener('click', () => {
       L.closeCartDrawer();
@@ -603,10 +598,10 @@
     const items = L.getCartItems();
     const summaryEl = document.getElementById('booking-summary-items');
     const totalEl = document.getElementById('booking-total-display');
-    const zoneEl = document.getElementById('booking-zone');
+    const zoneLabelEl = document.getElementById('booking-zone-label');
     const totals = L.getCartTotals();
 
-    if (zoneEl) zoneEl.value = totals.deliveryZone;
+    if (zoneLabelEl) zoneLabelEl.textContent = totals.zoneLabel;
     if (summaryEl) {
       summaryEl.innerHTML =
         items
@@ -818,18 +813,11 @@
       if (payStep) payStep.classList.remove('hidden');
     });
 
-    const utrInputEl = document.getElementById('booking-utr');
     const paidCheckEl = document.getElementById('booking-paid-check');
     const syncCompleteButtonState = () => {
       if (!completeBtn) return;
-      const utrVal = (utrInputEl?.value || '').replace(/\D/g, '');
-      if (utrInputEl && utrInputEl.value !== utrVal) {
-        utrInputEl.value = utrVal;
-      }
-      const isReady = /^\d{12}$/.test(utrVal) && Boolean(paidCheckEl?.checked);
-      completeBtn.disabled = !isReady;
+      completeBtn.disabled = !Boolean(paidCheckEl?.checked);
     };
-    utrInputEl?.addEventListener('input', syncCompleteButtonState);
     paidCheckEl?.addEventListener('change', syncCompleteButtonState);
 
     backBtn?.addEventListener('click', () => {
@@ -837,10 +825,9 @@
       form.classList.remove('hidden');
     });
 
-    // Step 2: Verify strict 12-digit UTR & Paid checkbox -> ONLY THEN book order
+    // Step 2: Confirm Paid checkbox -> ONLY THEN book order
     completeBtn?.addEventListener('click', async () => {
       if (!pendingOrderDetails) return;
-      const utrInput = document.getElementById('booking-utr');
       const paidCheck = document.getElementById('booking-paid-check');
       const payErrorEl = document.getElementById('payment-error');
       const successEl = document.getElementById('booking-success');
@@ -852,10 +839,6 @@
         payErrorEl.classList.remove('hidden');
       };
 
-      const utrNumber = (utrInput?.value || '').trim().replace(/\D/g, '');
-      if (!/^\d{12}$/.test(utrNumber)) {
-        return showPayError('Please enter a valid 12-digit numeric UPI UTR / Transaction ID after paying.');
-      }
       if (!paidCheck?.checked) {
         return showPayError('Please confirm that you have completed the UPI payment.');
       }
@@ -879,7 +862,6 @@
             deliveryZone,
             customNote,
             paymentCompleted: true,
-            utrNumber,
             items: items.map((i) => ({ id: i.id, quantity: i.quantity })),
           }),
         });
@@ -915,7 +897,7 @@
                 ordered_items: itemLines,
                 custom_note: customNote || '-',
                 payment_status: data.paymentStatus || 'PAID (UPI)',
-                utr_number: data.utrNumber || utrNumber,
+                utr_number: '-',
                 subtotal: `₹${data.subtotal}`,
                 courier_charges: `₹${data.shipping}`,
                 total_amount: `₹${data.total}`,
@@ -940,7 +922,6 @@
         setEl('receipt-phone', phone.slice(-10));
         setEl('receipt-address', `${address}, ${city} - ${pincode}`);
         setEl('receipt-payment-status', data.paymentStatus || 'PAID (UPI)');
-        setEl('receipt-utr', data.utrNumber || utrNumber);
         const noteRow = document.getElementById('receipt-note-row');
         if (noteRow) {
           noteRow.classList.toggle('hidden', !customNote);
@@ -966,7 +947,6 @@
 
         L.clearCart();
         form.reset();
-        if (utrInput) utrInput.value = '';
         if (paidCheck) paidCheck.checked = false;
         syncCompleteButtonState();
         pendingOrderDetails = null;
@@ -980,7 +960,7 @@
         showPayError(msg);
       } finally {
         syncCompleteButtonState();
-        completeBtn.textContent = 'Verify Payment & Book Order';
+        completeBtn.textContent = 'Confirm Payment & Book Order';
       }
     });
   }
