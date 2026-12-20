@@ -21,7 +21,9 @@ const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json({ limit: '5mb' }));
-app.use(express.static(path.join(__dirname)));
+if (!process.env.VERCEL) {
+  app.use(express.static(path.join(__dirname)));
+}
 
 app.get('/api/payment-config', (req, res) => {
   res.json({
