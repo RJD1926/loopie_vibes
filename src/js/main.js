@@ -665,6 +665,94 @@
 
     let pendingOrderDetails = null;
     let cachedUpiConfig = null;
+    let activeUpiTab = 'gpay';
+
+    const UPI_METHODS = {
+      gpay: {
+        label: 'GPay',
+        holder: 'Harshil Pawar',
+        upiId: 'harshilpawar092@oksbi',
+        qr: './src/assets/images/upi-gpay.jpg',
+      },
+      phonepe: {
+        label: 'PhonePe',
+        holder: 'Pawar Harshil Hitesh',
+        upiId: '',
+        qr: './src/assets/images/upi-phonepe.jpg',
+      },
+      paytm: {
+        label: 'Paytm',
+        holder: 'Pawar Harshil Hitesh',
+        upiId: '8141953998@ptyes',
+        qr: './src/assets/images/upi-paytm.jpg',
+      },
+      fam: {
+        label: 'FamPay',
+        holder: 'Harshil Pawar',
+        upiId: '8141953998@fam',
+        qr: './src/assets/images/upi-fam.jpg',
+      },
+    };
+
+    function renderUpiMethod(tabKey, totalAmount) {
+      activeUpiTab = UPI_METHODS[tabKey] ? tabKey : 'gpay';
+      const method = UPI_METHODS[activeUpiTab];
+      const qrImg = document.getElementById('upi-qr-img');
+      const holderEl = document.getElementById('upi-holder-name');
+      const idRow = document.getElementById('upi-id-row');
+      const upiIdText = document.getElementById('upi-id-text');
+      const upiLink = document.getElementById('btn-open-upi-app');
+      const amt = totalAmount ?? pendingOrderDetails?.totals?.total ?? 0;
+
+      if (qrImg) {
+        qrImg.src = method.qr;
+        qrImg.alt = `${method.label} QR Code for ${method.holder}`;
+      }
+      if (holderEl) holderEl.textContent = method.holder;
+
+      if (method.upiId) {
+        if (idRow) idRow.classList.remove('hidden');
+        if (upiIdText) upiIdText.textContent = method.upiId;
+        if (upiLink) {
+          upiLink.classList.remove('hidden');
+          upiLink.href = `upi://pay?pa=${encodeURIComponent(method.upiId)}&pn=${encodeURIComponent(
+            method.holder
+          )}&am=${amt}&cu=INR&tn=${encodeURIComponent('Loopie Vibes Crochet Order')}`;
+        }
+      } else {
+        if (idRow) idRow.classList.add('hidden');
+        if (upiLink) upiLink.classList.add('hidden');
+      }
+
+      document.querySelectorAll('[data-upi-tab]').forEach((btn) => {
+        const isActive = btn.dataset.upiTab === activeUpiTab;
+        btn.classList.toggle('bg-rose-dusty', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('bg-cream-100', !isActive);
+        btn.classList.toggle('text-brandBrown', !isActive);
+      });
+    }
+
+    document.getElementById('upi-qr-tabs')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-upi-tab]');
+      if (!btn) return;
+      renderUpiMethod(btn.dataset.upiTab);
+    });
+
+    document.getElementById('btn-copy-upi')?.addEventListener('click', async () => {
+      const upiId = UPI_METHODS[activeUpiTab]?.upiId;
+      const copyBtn = document.getElementById('btn-copy-upi');
+      if (!upiId || !copyBtn) return;
+      try {
+        await navigator.clipboard.writeText(upiId);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy';
+        }, 1500);
+      } catch {
+        copyBtn.textContent = 'Copy';
+      }
+    });
 
     async function loadUpiConfig() {
       if (cachedUpiConfig) return cachedUpiConfig;
@@ -723,26 +811,8 @@
       const amountEl = document.getElementById('payment-amount-display');
       if (amountEl) amountEl.textContent = `₹${totals.total}`;
 
-      const upi = await loadUpiConfig();
-      const qrWrap = document.getElementById('upi-qr-wrap');
-      const qrImg = document.getElementById('upi-qr-img');
-      const upiIdText = document.getElementById('upi-id-text');
-      const upiLink = document.getElementById('btn-open-upi-app');
-      const fallbackNote = document.getElementById('upi-fallback-note');
-
-      if (upi.upiId && qrWrap && qrImg && upiIdText && upiLink) {
-        const upiUri = `upi://pay?pa=${encodeURIComponent(upi.upiId)}&pn=${encodeURIComponent(
-          upi.upiName || 'Loopie Vibes'
-        )}&am=${totals.total}&cu=INR&tn=${encodeURIComponent('Loopie Vibes Crochet Order')}`;
-        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUri)}`;
-        upiIdText.textContent = upi.upiId;
-        upiLink.href = upiUri;
-        qrWrap.classList.remove('hidden');
-        if (fallbackNote) fallbackNote.classList.add('hidden');
-      } else {
-        if (qrWrap) qrWrap.classList.add('hidden');
-        if (fallbackNote) fallbackNote.classList.remove('hidden');
-      }
+      renderUpiMethod(activeUpiTab, totals.total);
+      loadUpiConfig().catch(() => {});
 
       form.classList.add('hidden');
       if (payStep) payStep.classList.remove('hidden');
